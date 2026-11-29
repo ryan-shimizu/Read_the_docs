@@ -444,7 +444,7 @@ class BNN_MNIST:
         w2 = self.pack_bits16(self.fc2w_qntz)                      # (64, 8)
         w3 = self.pack_bits16(self.fc3w_qntz)                      # (10, 4)
 
-        # Golden outputs from the XNOR model, one sample at a time
+        # Golden outputs from the XNOR model
         golden = np.zeros((num_samples, 10), dtype=np.int32)
         for k in range(num_samples):
             golden[k] = self.feed_forward_quantized(X[k:k + 1])[0]

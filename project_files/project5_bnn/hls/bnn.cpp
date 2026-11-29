@@ -16,21 +16,34 @@ void bnn(DTYPE IN[SIZE], ITYPE ys[10])
 	// weight word j in the same cycle
 	#pragma HLS ARRAY_PARTITION variable=golden_w1 complete dim=1
 	#pragma HLS BIND_STORAGE variable=golden_w1 type=rom_1p impl=lutram
-	// Layers 2 and 3: one ROM per word (dim 2), so a whole neuron row is read per cycle
-	#pragma HLS ARRAY_PARTITION variable=golden_w2 complete dim=2
-	#pragma HLS ARRAY_PARTITION variable=golden_w3 complete dim=2
+	#pragma HLS ARRAY_PARTITION variable=golden_w2 complete dim=1
+	#pragma HLS BIND_STORAGE variable=golden_w2 type=rom_1p impl=lutram
+	#pragma HLS ARRAY_PARTITION variable=golden_w3 complete dim=1
+	#pragma HLS BIND_STORAGE variable=golden_w3 type=rom_1p impl=lutram
 
-	unsigned short acc[128];   // layer 1 match counts, one per neuron
+	unsigned short acc1[128];  // layer 1 match counts, one per neuron
+	unsigned short acc2[64];   // layer 2 match counts
+	unsigned short acc3[10];   // layer 3 match counts
 	unsigned short l1[8];      // 128 activation bits
 	unsigned short l2[4];      // 64 activation bits
-	#pragma HLS ARRAY_PARTITION variable=acc complete
+	#pragma HLS ARRAY_PARTITION variable=acc1 complete
+	#pragma HLS ARRAY_PARTITION variable=acc2 complete
+	#pragma HLS ARRAY_PARTITION variable=acc3 complete
 	#pragma HLS ARRAY_PARTITION variable=l1 complete
 	#pragma HLS ARRAY_PARTITION variable=l2 complete
 
 	// Zero initializing buffers
 	for (int i = 0; i < 128; i++) {
 		#pragma HLS UNROLL
-		acc[i] = 0;
+		acc1[i] = 0;
+	}
+	for (int i = 0; i < 64; i++) {
+		#pragma HLS UNROLL
+		acc2[i] = 0;
+	}
+	for (int i = 0; i < 10; i++) {
+		#pragma HLS UNROLL
+		acc3[i] = 0;
 	}
 	for (int k = 0; k < 8; k++) {
 		#pragma HLS UNROLL
@@ -47,36 +60,41 @@ void bnn(DTYPE IN[SIZE], ITYPE ys[10])
 		unsigned a = (unsigned short)IN[j];
 		L1_pe: for (int i = 0; i < 128; i++) {
 			#pragma HLS UNROLL
-			acc[i] += popcount16(~(a ^ (unsigned short)golden_w1[i][j]));
+			acc1[i] += popcount16(~(a ^ (unsigned short)golden_w1[i][j]));
 		}
 	}
 
 	L1_act: for (int i = 0; i < 128; i++) {
 		#pragma HLS UNROLL
 		// act = 2*acc - 784 > 0  <=>  acc > 392 ; +1 -> bit 0, -1 (including act == 0) -> bit 1
-		unsigned bit = (acc[i] > 392) ? 0u : 1u;
+		unsigned bit = (acc1[i] > 392) ? 0u : 1u;
 		l1[i >> 4] |= bit << (15 - (i & 15));
 	}
 
-	L2: for (int i = 0; i < 64; i++) {
+	L2: for (int j = 0; j < 8; j++) {
 		#pragma HLS PIPELINE II=1
-		int m = 0;
-		L2_dot: for (int j = 0; j < 8; j++) {
+		unsigned a = l1[j];
+		L2_pe: for (int i = 0; i < 64; i++) {
 			#pragma HLS UNROLL
-			m += popcount16(~((unsigned)l1[j] ^ (unsigned short)golden_w2[i][j]));
+			acc2[i] += popcount16(~(a ^ (unsigned short)golden_w2[i][j]));
 		}
-		int act = 2 * m - 128;
-		unsigned bit = (act > 0) ? 0u : 1u;
+	}
+	L2_act: for (int i = 0; i < 64; i++) {
+		#pragma HLS UNROLL
+		// act = 2*acc - 128 > 0  <=>  acc > 64
+		unsigned bit = (acc2[i] > 64) ? 0u : 1u;
 		l2[i >> 4] |= bit << (15 - (i & 15));
 	}
-
-	L3: for (int i = 0; i < 10; i++) {
+	L3: for (int j = 0; j < 4; j++) {
 		#pragma HLS PIPELINE II=1
-		int m = 0;
-		L3_dot: for (int j = 0; j < 4; j++) {
+		unsigned a = l2[j];
+		L3_pe: for (int i = 0; i < 10; i++) {
 			#pragma HLS UNROLL
-			m += popcount16(~((unsigned)l2[j] ^ (unsigned short)golden_w3[i][j]));
+			acc3[i] += popcount16(~(a ^ (unsigned short)golden_w3[i][j]));
 		}
-		ys[i] = 2 * m - 64;
+	}
+		L3_out: for (int i = 0; i < 10; i++) {
+		#pragma HLS PIPELINE II=1
+		ys[i] = 2 * (int)acc3[i] - 64;
 	}
 }
