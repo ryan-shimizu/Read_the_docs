@@ -1,8 +1,12 @@
 #include "bnn.h"
-#include "golden.h"
+#include "golden.h"      // golden_inputs, golden_outputs, golden_labels, N_SAMPLES, IN_WORDS
 #include <stdio.h>
 #include <iostream>
 #include <string>
+
+using namespace std;
+
+static_assert(IN_WORDS == SIZE, "golden.h and bnn.h disagree on the packed image size");
 
 int verify_output(string name, const int golden[10], const ITYPE predicted[10]) {
     cout << "-----------------------------------------------------------" << endl;
@@ -21,48 +25,43 @@ int verify_output(string name, const int golden[10], const ITYPE predicted[10]) 
     return PASS;
 }
 
-int argmax10(const int v[10]) {
+int argmax10(const ITYPE v[10]) {
     int best = 0;
-    for (int i = 1; i < 10; i++) {
-		if (v[i] > v[best]) {
-			best = i;
-		}
-	}
+    for (int i = 1; i < 10; i++)
+        if (v[i] > v[best]) best = i;
     return best;
 }
 
 int main()
 {
+    static DTYPE in[MAX_BATCH * SIZE];
+    static ITYPE out[MAX_BATCH * 10];
+
     int n_pass = 0;
     int n_correct = 0;
 
-    for (int s = 0; s < N_SAMPLES; s++) {
-        // Copy the packed input into a local buffer, since bnn() takes DTYPE IN[SIZE]
-        DTYPE in[SIZE];
-        for (int j = 0; j < SIZE; j++) {
-            in[j] = golden_inputs[s * IN_WORDS + j];
+    // process up to MAX_BATCH images
+    for (int base = 0; base < N_SAMPLES; base += MAX_BATCH) {
+        int n = N_SAMPLES - base;
+        if (n > MAX_BATCH) n = MAX_BATCH;
+
+        for (int k = 0; k < n * SIZE; k++) {
+            in[k] = golden_inputs[base * IN_WORDS + k];
+        }
+        for (int k = 0; k < n * 10; k++) {
+            out[k] = 0;
         }
 
-        ITYPE out[10];
-        for (int i = 0; i < 10; i++) {
-			out[i] = 0;
-		}
+        bnn(in, out, n);
 
-        bnn(in, out);
+        for (int s = 0; s < n; s++) {
+            int idx = base + s;
+            n_pass += verify_output("Sample " + to_string(idx), &golden_outputs[idx * 10], &out[s * 10]);
 
-        const int *golden = &golden_outputs[s * 10];
-
-        n_pass += verify_output("Sample " + to_string(s), golden, out);
-
-        int out_i[10];
-        for (int i = 0; i < 10; i++) { 
-			out_i[i] = (int)out[i];
-		}
-        int pred = argmax10(out_i);
-        cout << "True label: " << golden_labels[s] << "  Predicted: " << pred << endl;
-        if (pred == golden_labels[s]) { 
-			n_correct++;
-		}
+            int pred = argmax10(&out[s * 10]);
+            cout << "True label: " << golden_labels[idx] << "  Predicted: " << pred << endl;
+            if (pred == golden_labels[idx]) n_correct++;
+        }
     }
 
     cout << "===========================================================" << endl;

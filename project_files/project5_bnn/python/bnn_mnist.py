@@ -407,17 +407,19 @@ class BNN_MNIST:
         return words.astype(np.int16)
 
     @staticmethod
-    def _write_c_array(f, ctype, name, arr, per_line=16, two_d=False):
-        """Write a C++ array. two_d=True emits name[rows][cols] with one braced
-        row per line (used for weights, so HLS can partition per neuron or per word).
-        Otherwise the array is flattened row-major."""
+    def _write_c_array(f, ctype, name, arr, per_line=16, nested=False):
+        """Write a C++ array. nested=True keeps the shape of arr (2D or 3D) as
+        name[d0][d1]... with one braced innermost row per line (used for weights, so
+        HLS can partition per neuron or per PE). Otherwise the array is flattened row-major."""
         arr = np.asarray(arr)
-        if two_d:
-            rows, cols = arr.shape
-            f.write("static const {} {}[{}][{}] = {{\n".format(ctype, name, rows, cols))
-            for r in range(rows):
-                f.write("    {" + ", ".join(str(int(v)) for v in arr[r]) + "},\n")
-            f.write("};\n\n")
+        if nested:
+            def emit(a, indent):
+                if a.ndim == 1:
+                    return " " * indent + "{" + ", ".join(str(int(v)) for v in a) + "}"
+                inner = ",\n".join(emit(a[i], indent + 4) for i in range(a.shape[0]))
+                return " " * indent + "{\n" + inner + "\n" + " " * indent + "}"
+            f.write("static const {} {}{} = {};\n\n".format(
+                ctype, name, "".join("[{}]".format(d) for d in arr.shape), emit(arr, 0)))
             return
         flat = arr.flatten()
         f.write("static const {} {}[{}] = {{\n".format(ctype, name, flat.size))
@@ -444,7 +446,12 @@ class BNN_MNIST:
         w2 = self.pack_bits16(self.fc2w_qntz)                      # (64, 8)
         w3 = self.pack_bits16(self.fc3w_qntz)                      # (10, 4)
 
-        # Golden outputs from the XNOR model
+        # Layer 2 is computed L2_PE neurons at a time: w2_grp[g][p][j] is word j of neuron g*L2_PE + p
+        L2_PE = 16
+        assert w2.shape[0] % L2_PE == 0
+        w2_grp = w2.reshape(w2.shape[0] // L2_PE, L2_PE, w2.shape[1])   # (4, 16, 8)
+
+        # Golden outputs from the XNOR model, one sample at a time
         golden = np.zeros((num_samples, 10), dtype=np.int32)
         for k in range(num_samples):
             golden[k] = self.feed_forward_quantized(X[k:k + 1])[0]
@@ -457,14 +464,17 @@ class BNN_MNIST:
             f.write("#define IN_WORDS  {}   // 784 bits / 16\n".format(inputs.shape[1]))
             f.write("#define L1_WORDS  {}   // 784 bits / 16 per neuron (128 neurons)\n".format(w1.shape[1]))
             f.write("#define L2_WORDS  {}    // 128 bits / 16 per neuron (64 neurons)\n".format(w2.shape[1]))
-            f.write("#define L3_WORDS  {}    // 64 bits / 16 per neuron (10 neurons)\n\n".format(w3.shape[1]))
+            f.write("#define L3_WORDS  {}    // 64 bits / 16 per neuron (10 neurons)\n".format(w3.shape[1]))
+            f.write("#define L2_PE     {}   // layer 2 neurons computed in parallel\n".format(L2_PE))
+            f.write("#define L2_GROUPS {}    // 64 neurons / L2_PE\n\n".format(w2_grp.shape[0]))
             f.write("// Packing: 16 bits per int16, MSB first, bit 1 = -1, bit 0 = +1.\n")
-            f.write("// Weights are 2D [neuron][word]; inputs and outputs are flat, row-major.\n\n")
+            f.write("// golden_w1[neuron][word], golden_w2[group][pe][word] (neuron = group*L2_PE + pe),\n")
+            f.write("// golden_w3[neuron][word]. Inputs and outputs are flat, row-major.\n\n")
 
             self._write_c_array(f, "int16_t", "golden_inputs", inputs)             # [N*49]
-            self._write_c_array(f, "int16_t", "golden_w1", w1, two_d=True)         # [128][49]
-            self._write_c_array(f, "int16_t", "golden_w2", w2, two_d=True)         # [64][8]
-            self._write_c_array(f, "int16_t", "golden_w3", w3, two_d=True)         # [10][4]
+            self._write_c_array(f, "int16_t", "golden_w1", w1, nested=True)        # [128][49]
+            self._write_c_array(f, "int16_t", "golden_w2", w2_grp, nested=True)    # [4][16][8]
+            self._write_c_array(f, "int16_t", "golden_w3", w3, nested=True)        # [10][4]
             self._write_c_array(f, "int32_t", "golden_outputs", golden)            # [N*10]
             self._write_c_array(f, "int32_t", "golden_labels", y)                  # [N]
             self._write_c_array(f, "int32_t", "golden_pred", pred)                 # [N]

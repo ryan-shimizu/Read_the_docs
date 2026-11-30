@@ -41,3 +41,4 @@ True label: 9  Predicted: 9
 ===========================================================
 10 / 10 samples matched the golden outputs
 9 / 10 predictions matched the true labels
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 40

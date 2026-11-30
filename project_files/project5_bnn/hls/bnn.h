@@ -14,7 +14,8 @@ typedef  int16_t DTYPE; // used as an input type
 typedef  int ITYPE;                // used as an output type
 
 const int SIZE = 49;
-void bnn(DTYPE IN[SIZE], ITYPE ys[10]);
+const int MAX_BATCH = 64;
+void bnn(DTYPE IN[MAX_BATCH * SIZE], ITYPE ys[MAX_BATCH * 10], int n_img);
 
 
 
