@@ -1,5 +1,6 @@
 #include "bnn.h"
-#include "golden.h"
+#include "weights.h"   // golden_w1[128][49], golden_w2[4][16][8], golden_w3[10][4]
+                       // 16-bit packed, MSB first, bit 1 = -1, bit 0 = +1
 #include <ap_int.h>
 #include <hls_stream.h>
 
@@ -18,7 +19,20 @@ static inline int clamp_n(int n)
 	return (n > MAX_BATCH) ? MAX_BATCH : n;
 }
 
-static void layer1(const DTYPE IN[MAX_BATCH * SIZE],
+// Load to DDR thru stream
+static void load_in(const DTYPE *IN, hls::stream<ap_uint<16> > &s_in, int n_img)
+{
+	#pragma HLS INLINE off
+	const int n = clamp_n(n_img);
+
+	LOAD: for (int t = 0; t < n * SIZE; t++) {
+		#pragma HLS PIPELINE II=1
+		#pragma HLS LOOP_TRIPCOUNT min=49 max=490000
+		s_in.write((unsigned short)IN[t]);
+	}
+}
+
+static void layer1(hls::stream<ap_uint<16> > &s_in,
                    hls::stream<ap_uint<128> > &s_l1, int n_img)
 {
 	#pragma HLS INLINE off
@@ -34,8 +48,8 @@ static void layer1(const DTYPE IN[MAX_BATCH * SIZE],
 
 	L1: for (int t = 0; t < n * SIZE; t++) {
 		#pragma HLS PIPELINE II=1
-		#pragma HLS LOOP_TRIPCOUNT min=49 max=3136
-		unsigned a = (unsigned short)IN[t];   // image b, word j is at b*SIZE + j == t
+		#pragma HLS LOOP_TRIPCOUNT min=49 max=490000
+		unsigned a = s_in.read().to_uint();
 
 		ap_uint<128> bits = 0;
 		L1_pe: for (int i = 0; i < 128; i++) {
@@ -73,7 +87,7 @@ static void layer2(hls::stream<ap_uint<128> > &s_l1,
 
 	L2: for (int t = 0; t < n * 32; t++) {
 		#pragma HLS PIPELINE II=1
-		#pragma HLS LOOP_TRIPCOUNT min=32 max=2048
+		#pragma HLS LOOP_TRIPCOUNT min=32 max=320000
 		const int g = k >> 3;
 		const int j = k & 7;
 
@@ -104,7 +118,7 @@ static void layer2(hls::stream<ap_uint<128> > &s_l1,
 }
 
 static void layer3(hls::stream<ap_uint<16> > &s_l2,
-                   ITYPE ys[MAX_BATCH * 10], int n_img)
+                   hls::stream<ITYPE> &s_out, int n_img)
 {
 	#pragma HLS INLINE off
 	#pragma HLS ARRAY_PARTITION variable=golden_w3 complete dim=1
@@ -116,7 +130,7 @@ static void layer3(hls::stream<ap_uint<16> > &s_l2,
 	const int n = clamp_n(n_img);
 
 	L3_img: for (int b = 0; b < n; b++) {
-		#pragma HLS LOOP_TRIPCOUNT min=1 max=64
+		#pragma HLS LOOP_TRIPCOUNT min=1 max=10000
 		for (int i = 0; i < 10; i++) {
 			#pragma HLS UNROLL
 			acc[i] = 0;
@@ -133,21 +147,49 @@ static void layer3(hls::stream<ap_uint<16> > &s_l2,
 
 		L3_out: for (int i = 0; i < 10; i++) {
 			#pragma HLS PIPELINE II=1
-			ys[b * 10 + i] = 2 * (int)acc[i] - 64;
+			s_out.write(2 * (int)acc[i] - 64);   // raw scores, no sign
 		}
 	}
 }
 
-void bnn(DTYPE IN[MAX_BATCH * SIZE], ITYPE ys[MAX_BATCH * 10], int n_img)
+// Store to DDR thru stream
+static void store_ys(hls::stream<ITYPE> &s_out, ITYPE *ys, int n_img)
 {
+	#pragma HLS INLINE off
+	const int n = clamp_n(n_img);
+
+	STORE: for (int t = 0; t < n * 10; t++) {
+		#pragma HLS PIPELINE II=1
+		#pragma HLS LOOP_TRIPCOUNT min=10 max=100000
+		ys[t] = s_out.read();
+	}
+}
+
+// Control registers (n_img and the two buffer addresses) use one AXI4-Lite interface
+// images are read from DDR and scores written to DDR through two AXI master ports
+void bnn(DTYPE *IN, ITYPE *ys, int n_img)
+{
+	#pragma HLS INTERFACE mode=m_axi port=IN bundle=gmem0 offset=slave depth=IN_DEPTH max_read_burst_length=64
+	#pragma HLS INTERFACE mode=m_axi port=ys bundle=gmem1 offset=slave depth=YS_DEPTH max_write_burst_length=16
+	#pragma HLS INTERFACE mode=s_axilite port=IN bundle=control
+	#pragma HLS INTERFACE mode=s_axilite port=ys bundle=control
+	#pragma HLS INTERFACE mode=s_axilite port=n_img bundle=control
+	#pragma HLS INTERFACE mode=s_axilite port=return bundle=control
+
 	#pragma HLS DATAFLOW
 
+	hls::stream<ap_uint<16> >  s_in("s_in");
 	hls::stream<ap_uint<128> > s_l1("s_l1");
 	hls::stream<ap_uint<16> >  s_l2("s_l2");
+	hls::stream<ITYPE>         s_out("s_out");
+	#pragma HLS STREAM variable=s_in depth=64
 	#pragma HLS STREAM variable=s_l1 depth=2
 	#pragma HLS STREAM variable=s_l2 depth=8
+	#pragma HLS STREAM variable=s_out depth=16
 
-	layer1(IN, s_l1, n_img);
+	load_in(IN, s_in, n_img);
+	layer1(s_in, s_l1, n_img);
 	layer2(s_l1, s_l2, n_img);
-	layer3(s_l2, ys, n_img);
+	layer3(s_l2, s_out, n_img);
+	store_ys(s_out, ys, n_img);
 }

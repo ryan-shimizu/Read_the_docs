@@ -38,9 +38,9 @@ int main()
     static ITYPE out[MAX_BATCH * 10];
 
     int n_pass = 0;
-    int n_correct = 0;
+    int n_correct = 0;   // predictions that match the true label
 
-    // process up to MAX_BATCH images
+    // One call to bnn() processes up to MAX_BATCH images
     for (int base = 0; base < N_SAMPLES; base += MAX_BATCH) {
         int n = N_SAMPLES - base;
         if (n > MAX_BATCH) n = MAX_BATCH;
