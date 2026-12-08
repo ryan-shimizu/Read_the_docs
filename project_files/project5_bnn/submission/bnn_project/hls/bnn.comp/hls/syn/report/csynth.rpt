@@ -1,0 +1,1500 @@
+
+
+================================================================
+== Synthesis Summary Report of 'bnn'
+================================================================
++ General Information: 
+    * Date:           Mon Dec  7 23:29:52 2026
+    * Version:        2024.2 (Build 5238294 on Nov  8 2024)
+    * Project:        bnn.comp
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------------------+------+------+---------+-----------+----------+---------+--------+----------+--------+----+-------------+-------------+-----+
+    |           Modules           | Issue|      | Latency |  Latency  | Iteration|         |  Trip  |          |        |    |             |             |     |
+    |           & Loops           | Type | Slack| (cycles)|    (ns)   |  Latency | Interval|  Count | Pipelined|  BRAM  | DSP|      FF     |     LUT     | URAM|
+    +-----------------------------+------+------+---------+-----------+----------+---------+--------+----------+--------+----+-------------+-------------+-----+
+    |+ bnn*                       |     -|  0.00|   490019|  4.900e+06|         -|   490015|       -|  dataflow|  4 (1%)|   -|  12497 (11%)|  31377 (58%)|    -|
+    | + entry_proc                |     -|  3.71|        0|      0.000|         -|        0|       -|        no|       -|   -|      3 (~0%)|     29 (~0%)|    -|
+    | + load_in                   |     -|  0.00|   490014|  4.900e+06|         -|   490014|       -|        no|       -|   -|    226 (~0%)|     575 (1%)|    -|
+    |  + load_in_Pipeline_LOAD    |     -|  0.00|   490003|  4.900e+06|         -|   490003|       -|        no|       -|   -|     52 (~0%)|    135 (~0%)|    -|
+    |   o LOAD                    |     -|  7.30|   490001|  4.900e+06|         3|        1|  490000|       yes|       -|   -|            -|            -|    -|
+    | + layer1                    |     -|  0.03|   490009|  4.900e+06|         -|   490009|       -|        no|       -|   -|    7588 (7%)|  22431 (42%)|    -|
+    |  + layer1_Pipeline_L1       |     -|  1.41|   490006|  4.900e+06|         -|   490006|       -|        no|       -|   -|    7517 (7%)|  22233 (41%)|    -|
+    |   o L1                      |     -|  7.30|   490004|  4.900e+06|         6|        1|  490000|       yes|       -|   -|            -|            -|    -|
+    | + layer2                    |     -|  0.03|   320009|  3.200e+06|         -|   320009|       -|        no|       -|   -|    1340 (1%)|    3611 (6%)|    -|
+    |  + layer2_Pipeline_L2       |     -|  1.41|   320007|  3.200e+06|         -|   320007|       -|        no|       -|   -|    1280 (1%)|    3487 (6%)|    -|
+    |   o L2                      |     -|  7.30|   320005|  3.200e+06|         7|        1|  320000|       yes|       -|   -|            -|            -|    -|
+    | + layer3                    |     -|  0.03|   250001|  2.500e+06|         -|   250001|       -|        no|       -|   -|    631 (~0%)|    1704 (3%)|    -|
+    |  o L3_img                   |     -|  7.30|   250000|  2.500e+06|        25|        -|   10000|        no|       -|   -|            -|            -|    -|
+    |   + layer3_Pipeline_L3      |     -|  1.73|        9|     90.000|         -|        9|       -|        no|       -|   -|    563 (~0%)|    1366 (2%)|    -|
+    |    o L3                     |     -|  7.30|        7|     70.000|         5|        1|       4|       yes|       -|   -|            -|            -|    -|
+    |   + layer3_Pipeline_L3_out  |     -|  1.73|       12|    120.000|         -|       12|       -|        no|       -|   -|     14 (~0%)|    142 (~0%)|    -|
+    |    o L3_out                 |     -|  7.30|       10|    100.000|         2|        1|      10|       yes|       -|   -|            -|            -|    -|
+    | + store_ys                  |     -|  0.00|   100012|  1.000e+06|         -|   100012|       -|        no|       -|   -|    237 (~0%)|     571 (1%)|    -|
+    |  + store_ys_Pipeline_STORE  |     -|  0.00|   100003|  1.000e+06|         -|   100003|       -|        no|       -|   -|     68 (~0%)|    139 (~0%)|    -|
+    |   o STORE                   |     -|  7.30|   100001|  1.000e+06|         3|        1|  100000|       yes|       -|   -|            -|            -|    -|
+    +-----------------------------+------+------+---------+-----------+----------+---------+--------+----------+--------+----+-------------+-------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_ONLY  | 16 -> 16   | 64            | 0       | slave  | 0        | 0         | 64           | 16           | 16          | 16          | BRAM=2            |
+| m_axi_gmem1 | WRITE_ONLY | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | IN_r_1   | 0x10   | 32    | W      | Data signal of IN_r              |                                                                      |
+| s_axi_control | IN_r_2   | 0x14   | 32    | W      | Data signal of IN_r              |                                                                      |
+| s_axi_control | ys_1     | 0x1c   | 32    | W      | Data signal of ys                |                                                                      |
+| s_axi_control | ys_2     | 0x20   | 32    | W      | Data signal of ys                |                                                                      |
+| s_axi_control | n_img    | 0x28   | 32    | W      | Data signal of n_img             |                                                                      |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+----------+
+| Argument | Direction | Datatype |
++----------+-----------+----------+
+| IN       | in        | short*   |
+| ys       | out       | int*     |
+| n_img    | in        | int      |
++----------+-----------+----------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+----------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                          |
++----------+---------------+-----------+----------+----------------------------------+
+| IN       | m_axi_gmem0   | interface |          | channel=0                        |
+| IN       | s_axi_control | register  | offset   | name=IN_r_1 offset=0x10 range=32 |
+| IN       | s_axi_control | register  | offset   | name=IN_r_2 offset=0x14 range=32 |
+| ys       | m_axi_gmem1   | interface |          | channel=0                        |
+| ys       | s_axi_control | register  | offset   | name=ys_1 offset=0x1c range=32   |
+| ys       | s_axi_control | register  | offset   | name=ys_2 offset=0x20 range=32   |
+| n_img    | s_axi_control | register  |          | name=n_img offset=0x28 range=32  |
++----------+---------------+-----------+----------+----------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+-------+---------------+
+| HW Interface | Direction | Length   | Width | Loop  | Loop Location |
++--------------+-----------+----------+-------+-------+---------------+
+| m_axi_gmem0  | read      | variable | 16    | LOAD  | bnn.cpp:28:8  |
+| m_axi_gmem1  | write     | variable | 32    | STORE | bnn.cpp:161:9 |
++--------------+-----------+----------+-------+-------+---------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+-----------------+-----------+--------------+----------+-------+---------------+------------+-------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location | Direction | Burst Status | Length   | Loop  | Loop Location | Resolution | Problem                                                                                               |
++--------------+----------+-----------------+-----------+--------------+----------+-------+---------------+------------+-------------------------------------------------------------------------------------------------------+
+| m_axi_gmem0  | IN       | bnn.cpp:31:29   | read      | Widen Fail   |          | LOAD  | bnn.cpp:28:8  | 214-353    | Could not widen since type i16 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | IN       | bnn.cpp:31:29   | read      | Inferred     | variable | LOAD  | bnn.cpp:28:8  |            |                                                                                                       |
+| m_axi_gmem1  | ys       | bnn.cpp:164:8   | write     | Widen Fail   |          | STORE | bnn.cpp:161:9 | 214-353    | Could not widen since type i32 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem1  | ys       | bnn.cpp:164:8   | write     | Inferred     | variable | STORE | bnn.cpp:161:9 |            |                                                                                                       |
++--------------+----------+-----------------+-----------+--------------+----------+-------+---------------+------------+-------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| Name                          | DSP | Pragma | Variable      | Op        | Impl                     | Latency |
++-------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| + bnn                         | 0   |        |               |           |                          |         |
+|  + load_in                    | 0   |        |               |           |                          |         |
+|    icmp_ln19_fu_102_p2        |     |        | icmp_ln19     | setgt     | auto                     | 0       |
+|    mul_fu_132_p3              |     |        | mul           | select    | auto_sel                 | 0       |
+|    icmp_ln28_fu_138_p2        |     |        | icmp_ln28     | setgt     | auto                     | 0       |
+|    empty_41_fu_148_p3         |     |        | empty_41      | select    | auto_sel                 | 0       |
+|   + load_in_Pipeline_LOAD     | 0   |        |               |           |                          |         |
+|     icmp_ln28_fu_102_p2       |     |        | icmp_ln28     | setlt     | auto                     | 0       |
+|     add_ln28_fu_108_p2        |     |        | add_ln28      | add       | fabric                   | 0       |
+|  + layer1                     | 0   |        |               |           |                          |         |
+|    icmp_ln19_fu_587_p2        |     |        | icmp_ln19     | setgt     | auto                     | 0       |
+|    mul_fu_613_p3              |     |        | mul           | select    | auto_sel                 | 0       |
+|   + layer1_Pipeline_L1        | 0   |        |               |           |                          |         |
+|     icmp_ln49_fu_2584_p2      |     |        | icmp_ln49     | setlt     | auto                     | 0       |
+|     add_ln49_fu_2590_p2       |     |        | add_ln49      | add       | fabric                   | 0       |
+|     cmp6_fu_2604_p2           |     |        | cmp6          | seteq     | auto                     | 0       |
+|     prev_fu_41426_p3          |     |        | prev          | select    | auto_sel                 | 0       |
+|     xor_ln58_fu_2742_p2       |     |        | xor_ln58      | xor       | auto                     | 0       |
+|     xor_ln58_1_fu_2770_p2     |     |        | xor_ln58_1    | xor       | auto                     | 0       |
+|     sub_ln11_fu_2877_p2       |     |        | sub_ln11      | sub       | fabric                   | 0       |
+|     add_ln12_fu_26778_p2      |     |        | add_ln12      | add       | fabric                   | 0       |
+|     add_ln58_fu_41439_p2      |     |        | add_ln58      | add       | fabric                   | 0       |
+|     sum_fu_41449_p2           |     |        | sum           | add       | fabric                   | 0       |
+|     icmp_ln61_fu_41455_p2     |     |        | icmp_ln61     | setlt     | auto                     | 0       |
+|     prev_16_fu_41461_p3       |     |        | prev_16       | select    | auto_sel                 | 0       |
+|     xor_ln58_2_fu_2957_p2     |     |        | xor_ln58_2    | xor       | auto                     | 0       |
+|     sub_ln11_25_fu_3064_p2    |     |        | sub_ln11_25   | sub       | fabric                   | 0       |
+|     add_ln12_25_fu_26890_p2   |     |        | add_ln12_25   | add       | fabric                   | 0       |
+|     add_ln58_2_fu_41474_p2    |     |        | add_ln58_2    | add       | fabric                   | 0       |
+|     sum_16_fu_41484_p2        |     |        | sum_16        | add       | fabric                   | 0       |
+|     icmp_ln61_1_fu_41490_p2   |     |        | icmp_ln61_1   | setlt     | auto                     | 0       |
+|     prev_17_fu_41496_p3       |     |        | prev_17       | select    | auto_sel                 | 0       |
+|     xor_ln58_3_fu_3144_p2     |     |        | xor_ln58_3    | xor       | auto                     | 0       |
+|     sub_ln11_26_fu_3251_p2    |     |        | sub_ln11_26   | sub       | fabric                   | 0       |
+|     add_ln12_26_fu_27002_p2   |     |        | add_ln12_26   | add       | fabric                   | 0       |
+|     add_ln58_4_fu_41509_p2    |     |        | add_ln58_4    | add       | fabric                   | 0       |
+|     sum_17_fu_41519_p2        |     |        | sum_17        | add       | fabric                   | 0       |
+|     icmp_ln61_2_fu_41525_p2   |     |        | icmp_ln61_2   | setlt     | auto                     | 0       |
+|     prev_18_fu_41531_p3       |     |        | prev_18       | select    | auto_sel                 | 0       |
+|     xor_ln58_4_fu_3331_p2     |     |        | xor_ln58_4    | xor       | auto                     | 0       |
+|     sub_ln11_27_fu_3438_p2    |     |        | sub_ln11_27   | sub       | fabric                   | 0       |
+|     add_ln12_27_fu_27114_p2   |     |        | add_ln12_27   | add       | fabric                   | 0       |
+|     add_ln58_6_fu_41544_p2    |     |        | add_ln58_6    | add       | fabric                   | 0       |
+|     sum_18_fu_41554_p2        |     |        | sum_18        | add       | fabric                   | 0       |
+|     icmp_ln61_3_fu_41560_p2   |     |        | icmp_ln61_3   | setlt     | auto                     | 0       |
+|     prev_19_fu_41566_p3       |     |        | prev_19       | select    | auto_sel                 | 0       |
+|     xor_ln58_5_fu_3518_p2     |     |        | xor_ln58_5    | xor       | auto                     | 0       |
+|     sub_ln11_28_fu_3625_p2    |     |        | sub_ln11_28   | sub       | fabric                   | 0       |
+|     add_ln12_28_fu_27226_p2   |     |        | add_ln12_28   | add       | fabric                   | 0       |
+|     add_ln58_8_fu_41579_p2    |     |        | add_ln58_8    | add       | fabric                   | 0       |
+|     sum_19_fu_41589_p2        |     |        | sum_19        | add       | fabric                   | 0       |
+|     icmp_ln61_4_fu_41595_p2   |     |        | icmp_ln61_4   | setlt     | auto                     | 0       |
+|     prev_20_fu_41601_p3       |     |        | prev_20       | select    | auto_sel                 | 0       |
+|     xor_ln58_6_fu_3705_p2     |     |        | xor_ln58_6    | xor       | auto                     | 0       |
+|     sub_ln11_29_fu_3812_p2    |     |        | sub_ln11_29   | sub       | fabric                   | 0       |
+|     add_ln12_29_fu_27338_p2   |     |        | add_ln12_29   | add       | fabric                   | 0       |
+|     add_ln58_10_fu_41614_p2   |     |        | add_ln58_10   | add       | fabric                   | 0       |
+|     sum_20_fu_41624_p2        |     |        | sum_20        | add       | fabric                   | 0       |
+|     icmp_ln61_5_fu_41630_p2   |     |        | icmp_ln61_5   | setlt     | auto                     | 0       |
+|     prev_21_fu_41636_p3       |     |        | prev_21       | select    | auto_sel                 | 0       |
+|     xor_ln58_7_fu_3892_p2     |     |        | xor_ln58_7    | xor       | auto                     | 0       |
+|     sub_ln11_30_fu_3999_p2    |     |        | sub_ln11_30   | sub       | fabric                   | 0       |
+|     add_ln12_30_fu_27450_p2   |     |        | add_ln12_30   | add       | fabric                   | 0       |
+|     add_ln58_12_fu_41649_p2   |     |        | add_ln58_12   | add       | fabric                   | 0       |
+|     sum_21_fu_41659_p2        |     |        | sum_21        | add       | fabric                   | 0       |
+|     icmp_ln61_6_fu_41665_p2   |     |        | icmp_ln61_6   | setlt     | auto                     | 0       |
+|     prev_22_fu_41671_p3       |     |        | prev_22       | select    | auto_sel                 | 0       |
+|     xor_ln58_8_fu_4079_p2     |     |        | xor_ln58_8    | xor       | auto                     | 0       |
+|     sub_ln11_31_fu_4186_p2    |     |        | sub_ln11_31   | sub       | fabric                   | 0       |
+|     add_ln12_31_fu_27562_p2   |     |        | add_ln12_31   | add       | fabric                   | 0       |
+|     add_ln58_14_fu_41684_p2   |     |        | add_ln58_14   | add       | fabric                   | 0       |
+|     sum_22_fu_41694_p2        |     |        | sum_22        | add       | fabric                   | 0       |
+|     icmp_ln61_7_fu_41700_p2   |     |        | icmp_ln61_7   | setlt     | auto                     | 0       |
+|     prev_23_fu_41706_p3       |     |        | prev_23       | select    | auto_sel                 | 0       |
+|     xor_ln58_9_fu_4266_p2     |     |        | xor_ln58_9    | xor       | auto                     | 0       |
+|     sub_ln11_32_fu_4373_p2    |     |        | sub_ln11_32   | sub       | fabric                   | 0       |
+|     add_ln12_32_fu_27674_p2   |     |        | add_ln12_32   | add       | fabric                   | 0       |
+|     add_ln58_16_fu_41719_p2   |     |        | add_ln58_16   | add       | fabric                   | 0       |
+|     sum_23_fu_41729_p2        |     |        | sum_23        | add       | fabric                   | 0       |
+|     icmp_ln61_8_fu_41735_p2   |     |        | icmp_ln61_8   | setlt     | auto                     | 0       |
+|     prev_24_fu_41741_p3       |     |        | prev_24       | select    | auto_sel                 | 0       |
+|     xor_ln58_10_fu_4453_p2    |     |        | xor_ln58_10   | xor       | auto                     | 0       |
+|     sub_ln11_33_fu_4560_p2    |     |        | sub_ln11_33   | sub       | fabric                   | 0       |
+|     add_ln12_33_fu_27786_p2   |     |        | add_ln12_33   | add       | fabric                   | 0       |
+|     add_ln58_18_fu_41754_p2   |     |        | add_ln58_18   | add       | fabric                   | 0       |
+|     sum_24_fu_41764_p2        |     |        | sum_24        | add       | fabric                   | 0       |
+|     icmp_ln61_9_fu_41770_p2   |     |        | icmp_ln61_9   | setlt     | auto                     | 0       |
+|     prev_25_fu_41776_p3       |     |        | prev_25       | select    | auto_sel                 | 0       |
+|     xor_ln58_11_fu_4640_p2    |     |        | xor_ln58_11   | xor       | auto                     | 0       |
+|     sub_ln11_34_fu_4747_p2    |     |        | sub_ln11_34   | sub       | fabric                   | 0       |
+|     add_ln12_34_fu_27898_p2   |     |        | add_ln12_34   | add       | fabric                   | 0       |
+|     add_ln58_20_fu_41789_p2   |     |        | add_ln58_20   | add       | fabric                   | 0       |
+|     sum_25_fu_41799_p2        |     |        | sum_25        | add       | fabric                   | 0       |
+|     icmp_ln61_10_fu_41805_p2  |     |        | icmp_ln61_10  | setlt     | auto                     | 0       |
+|     prev_26_fu_41811_p3       |     |        | prev_26       | select    | auto_sel                 | 0       |
+|     xor_ln58_12_fu_4827_p2    |     |        | xor_ln58_12   | xor       | auto                     | 0       |
+|     sub_ln11_35_fu_4934_p2    |     |        | sub_ln11_35   | sub       | fabric                   | 0       |
+|     add_ln12_35_fu_28010_p2   |     |        | add_ln12_35   | add       | fabric                   | 0       |
+|     add_ln58_22_fu_41824_p2   |     |        | add_ln58_22   | add       | fabric                   | 0       |
+|     sum_26_fu_41834_p2        |     |        | sum_26        | add       | fabric                   | 0       |
+|     icmp_ln61_11_fu_41840_p2  |     |        | icmp_ln61_11  | setlt     | auto                     | 0       |
+|     prev_27_fu_41846_p3       |     |        | prev_27       | select    | auto_sel                 | 0       |
+|     xor_ln58_13_fu_5014_p2    |     |        | xor_ln58_13   | xor       | auto                     | 0       |
+|     sub_ln11_36_fu_5121_p2    |     |        | sub_ln11_36   | sub       | fabric                   | 0       |
+|     add_ln12_36_fu_28122_p2   |     |        | add_ln12_36   | add       | fabric                   | 0       |
+|     add_ln58_24_fu_41859_p2   |     |        | add_ln58_24   | add       | fabric                   | 0       |
+|     sum_27_fu_41869_p2        |     |        | sum_27        | add       | fabric                   | 0       |
+|     icmp_ln61_12_fu_41875_p2  |     |        | icmp_ln61_12  | setlt     | auto                     | 0       |
+|     prev_28_fu_41881_p3       |     |        | prev_28       | select    | auto_sel                 | 0       |
+|     xor_ln58_14_fu_5201_p2    |     |        | xor_ln58_14   | xor       | auto                     | 0       |
+|     sub_ln11_37_fu_5308_p2    |     |        | sub_ln11_37   | sub       | fabric                   | 0       |
+|     add_ln12_37_fu_28234_p2   |     |        | add_ln12_37   | add       | fabric                   | 0       |
+|     add_ln58_26_fu_41894_p2   |     |        | add_ln58_26   | add       | fabric                   | 0       |
+|     sum_28_fu_41904_p2        |     |        | sum_28        | add       | fabric                   | 0       |
+|     icmp_ln61_13_fu_41910_p2  |     |        | icmp_ln61_13  | setlt     | auto                     | 0       |
+|     prev_29_fu_41916_p3       |     |        | prev_29       | select    | auto_sel                 | 0       |
+|     xor_ln58_15_fu_5388_p2    |     |        | xor_ln58_15   | xor       | auto                     | 0       |
+|     sub_ln11_38_fu_5495_p2    |     |        | sub_ln11_38   | sub       | fabric                   | 0       |
+|     add_ln12_38_fu_28346_p2   |     |        | add_ln12_38   | add       | fabric                   | 0       |
+|     add_ln58_28_fu_41929_p2   |     |        | add_ln58_28   | add       | fabric                   | 0       |
+|     sum_29_fu_41939_p2        |     |        | sum_29        | add       | fabric                   | 0       |
+|     icmp_ln61_14_fu_41945_p2  |     |        | icmp_ln61_14  | setlt     | auto                     | 0       |
+|     prev_30_fu_41951_p3       |     |        | prev_30       | select    | auto_sel                 | 0       |
+|     xor_ln58_16_fu_5575_p2    |     |        | xor_ln58_16   | xor       | auto                     | 0       |
+|     sub_ln11_39_fu_5682_p2    |     |        | sub_ln11_39   | sub       | fabric                   | 0       |
+|     add_ln12_39_fu_28458_p2   |     |        | add_ln12_39   | add       | fabric                   | 0       |
+|     add_ln58_30_fu_41964_p2   |     |        | add_ln58_30   | add       | fabric                   | 0       |
+|     sum_30_fu_41974_p2        |     |        | sum_30        | add       | fabric                   | 0       |
+|     icmp_ln61_15_fu_41980_p2  |     |        | icmp_ln61_15  | setlt     | auto                     | 0       |
+|     prev_31_fu_41986_p3       |     |        | prev_31       | select    | auto_sel                 | 0       |
+|     xor_ln58_17_fu_5762_p2    |     |        | xor_ln58_17   | xor       | auto                     | 0       |
+|     sub_ln11_40_fu_5869_p2    |     |        | sub_ln11_40   | sub       | fabric                   | 0       |
+|     add_ln12_40_fu_28570_p2   |     |        | add_ln12_40   | add       | fabric                   | 0       |
+|     add_ln58_32_fu_41999_p2   |     |        | add_ln58_32   | add       | fabric                   | 0       |
+|     sum_31_fu_42009_p2        |     |        | sum_31        | add       | fabric                   | 0       |
+|     icmp_ln61_16_fu_42015_p2  |     |        | icmp_ln61_16  | setlt     | auto                     | 0       |
+|     prev_32_fu_42021_p3       |     |        | prev_32       | select    | auto_sel                 | 0       |
+|     xor_ln58_18_fu_5949_p2    |     |        | xor_ln58_18   | xor       | auto                     | 0       |
+|     sub_ln11_41_fu_6056_p2    |     |        | sub_ln11_41   | sub       | fabric                   | 0       |
+|     add_ln12_41_fu_28682_p2   |     |        | add_ln12_41   | add       | fabric                   | 0       |
+|     add_ln58_34_fu_42034_p2   |     |        | add_ln58_34   | add       | fabric                   | 0       |
+|     sum_32_fu_42044_p2        |     |        | sum_32        | add       | fabric                   | 0       |
+|     icmp_ln61_17_fu_42050_p2  |     |        | icmp_ln61_17  | setlt     | auto                     | 0       |
+|     prev_33_fu_42056_p3       |     |        | prev_33       | select    | auto_sel                 | 0       |
+|     xor_ln58_19_fu_6136_p2    |     |        | xor_ln58_19   | xor       | auto                     | 0       |
+|     sub_ln11_42_fu_6243_p2    |     |        | sub_ln11_42   | sub       | fabric                   | 0       |
+|     add_ln12_42_fu_28794_p2   |     |        | add_ln12_42   | add       | fabric                   | 0       |
+|     add_ln58_36_fu_42069_p2   |     |        | add_ln58_36   | add       | fabric                   | 0       |
+|     sum_33_fu_42079_p2        |     |        | sum_33        | add       | fabric                   | 0       |
+|     icmp_ln61_18_fu_42085_p2  |     |        | icmp_ln61_18  | setlt     | auto                     | 0       |
+|     prev_34_fu_42091_p3       |     |        | prev_34       | select    | auto_sel                 | 0       |
+|     xor_ln58_20_fu_6323_p2    |     |        | xor_ln58_20   | xor       | auto                     | 0       |
+|     sub_ln11_43_fu_6430_p2    |     |        | sub_ln11_43   | sub       | fabric                   | 0       |
+|     add_ln12_43_fu_28906_p2   |     |        | add_ln12_43   | add       | fabric                   | 0       |
+|     add_ln58_38_fu_42104_p2   |     |        | add_ln58_38   | add       | fabric                   | 0       |
+|     sum_34_fu_42114_p2        |     |        | sum_34        | add       | fabric                   | 0       |
+|     icmp_ln61_19_fu_42120_p2  |     |        | icmp_ln61_19  | setlt     | auto                     | 0       |
+|     prev_35_fu_42126_p3       |     |        | prev_35       | select    | auto_sel                 | 0       |
+|     xor_ln58_21_fu_6510_p2    |     |        | xor_ln58_21   | xor       | auto                     | 0       |
+|     sub_ln11_44_fu_6617_p2    |     |        | sub_ln11_44   | sub       | fabric                   | 0       |
+|     add_ln12_44_fu_29018_p2   |     |        | add_ln12_44   | add       | fabric                   | 0       |
+|     add_ln58_40_fu_42139_p2   |     |        | add_ln58_40   | add       | fabric                   | 0       |
+|     sum_35_fu_42149_p2        |     |        | sum_35        | add       | fabric                   | 0       |
+|     icmp_ln61_20_fu_42155_p2  |     |        | icmp_ln61_20  | setlt     | auto                     | 0       |
+|     prev_36_fu_42161_p3       |     |        | prev_36       | select    | auto_sel                 | 0       |
+|     xor_ln58_22_fu_6697_p2    |     |        | xor_ln58_22   | xor       | auto                     | 0       |
+|     sub_ln11_45_fu_6804_p2    |     |        | sub_ln11_45   | sub       | fabric                   | 0       |
+|     add_ln12_45_fu_29130_p2   |     |        | add_ln12_45   | add       | fabric                   | 0       |
+|     add_ln58_42_fu_42174_p2   |     |        | add_ln58_42   | add       | fabric                   | 0       |
+|     sum_36_fu_42184_p2        |     |        | sum_36        | add       | fabric                   | 0       |
+|     icmp_ln61_21_fu_42190_p2  |     |        | icmp_ln61_21  | setlt     | auto                     | 0       |
+|     prev_37_fu_42196_p3       |     |        | prev_37       | select    | auto_sel                 | 0       |
+|     xor_ln58_23_fu_6884_p2    |     |        | xor_ln58_23   | xor       | auto                     | 0       |
+|     sub_ln11_46_fu_6991_p2    |     |        | sub_ln11_46   | sub       | fabric                   | 0       |
+|     add_ln12_46_fu_29242_p2   |     |        | add_ln12_46   | add       | fabric                   | 0       |
+|     add_ln58_44_fu_42209_p2   |     |        | add_ln58_44   | add       | fabric                   | 0       |
+|     sum_37_fu_42219_p2        |     |        | sum_37        | add       | fabric                   | 0       |
+|     icmp_ln61_22_fu_42225_p2  |     |        | icmp_ln61_22  | setlt     | auto                     | 0       |
+|     prev_38_fu_42231_p3       |     |        | prev_38       | select    | auto_sel                 | 0       |
+|     xor_ln58_24_fu_7071_p2    |     |        | xor_ln58_24   | xor       | auto                     | 0       |
+|     sub_ln11_47_fu_7178_p2    |     |        | sub_ln11_47   | sub       | fabric                   | 0       |
+|     add_ln12_47_fu_29354_p2   |     |        | add_ln12_47   | add       | fabric                   | 0       |
+|     add_ln58_46_fu_42244_p2   |     |        | add_ln58_46   | add       | fabric                   | 0       |
+|     sum_38_fu_42254_p2        |     |        | sum_38        | add       | fabric                   | 0       |
+|     icmp_ln61_23_fu_42260_p2  |     |        | icmp_ln61_23  | setlt     | auto                     | 0       |
+|     prev_39_fu_42266_p3       |     |        | prev_39       | select    | auto_sel                 | 0       |
+|     xor_ln58_25_fu_7258_p2    |     |        | xor_ln58_25   | xor       | auto                     | 0       |
+|     sub_ln11_48_fu_7365_p2    |     |        | sub_ln11_48   | sub       | fabric                   | 0       |
+|     add_ln12_48_fu_29466_p2   |     |        | add_ln12_48   | add       | fabric                   | 0       |
+|     add_ln58_48_fu_42279_p2   |     |        | add_ln58_48   | add       | fabric                   | 0       |
+|     sum_39_fu_42289_p2        |     |        | sum_39        | add       | fabric                   | 0       |
+|     icmp_ln61_24_fu_42295_p2  |     |        | icmp_ln61_24  | setlt     | auto                     | 0       |
+|     prev_40_fu_42301_p3       |     |        | prev_40       | select    | auto_sel                 | 0       |
+|     xor_ln58_26_fu_7445_p2    |     |        | xor_ln58_26   | xor       | auto                     | 0       |
+|     sub_ln11_49_fu_7552_p2    |     |        | sub_ln11_49   | sub       | fabric                   | 0       |
+|     add_ln12_49_fu_29578_p2   |     |        | add_ln12_49   | add       | fabric                   | 0       |
+|     add_ln58_50_fu_42314_p2   |     |        | add_ln58_50   | add       | fabric                   | 0       |
+|     sum_40_fu_42324_p2        |     |        | sum_40        | add       | fabric                   | 0       |
+|     icmp_ln61_25_fu_42330_p2  |     |        | icmp_ln61_25  | setlt     | auto                     | 0       |
+|     prev_41_fu_42336_p3       |     |        | prev_41       | select    | auto_sel                 | 0       |
+|     xor_ln58_27_fu_7632_p2    |     |        | xor_ln58_27   | xor       | auto                     | 0       |
+|     sub_ln11_50_fu_7739_p2    |     |        | sub_ln11_50   | sub       | fabric                   | 0       |
+|     add_ln12_50_fu_29690_p2   |     |        | add_ln12_50   | add       | fabric                   | 0       |
+|     add_ln58_52_fu_42349_p2   |     |        | add_ln58_52   | add       | fabric                   | 0       |
+|     sum_41_fu_42359_p2        |     |        | sum_41        | add       | fabric                   | 0       |
+|     icmp_ln61_26_fu_42365_p2  |     |        | icmp_ln61_26  | setlt     | auto                     | 0       |
+|     prev_42_fu_42371_p3       |     |        | prev_42       | select    | auto_sel                 | 0       |
+|     xor_ln58_28_fu_7819_p2    |     |        | xor_ln58_28   | xor       | auto                     | 0       |
+|     sub_ln11_51_fu_7926_p2    |     |        | sub_ln11_51   | sub       | fabric                   | 0       |
+|     add_ln12_51_fu_29802_p2   |     |        | add_ln12_51   | add       | fabric                   | 0       |
+|     add_ln58_54_fu_42384_p2   |     |        | add_ln58_54   | add       | fabric                   | 0       |
+|     sum_42_fu_42394_p2        |     |        | sum_42        | add       | fabric                   | 0       |
+|     icmp_ln61_27_fu_42400_p2  |     |        | icmp_ln61_27  | setlt     | auto                     | 0       |
+|     prev_43_fu_42406_p3       |     |        | prev_43       | select    | auto_sel                 | 0       |
+|     xor_ln58_29_fu_8006_p2    |     |        | xor_ln58_29   | xor       | auto                     | 0       |
+|     sub_ln11_52_fu_8113_p2    |     |        | sub_ln11_52   | sub       | fabric                   | 0       |
+|     add_ln12_52_fu_29914_p2   |     |        | add_ln12_52   | add       | fabric                   | 0       |
+|     add_ln58_56_fu_42419_p2   |     |        | add_ln58_56   | add       | fabric                   | 0       |
+|     sum_43_fu_42429_p2        |     |        | sum_43        | add       | fabric                   | 0       |
+|     icmp_ln61_28_fu_42435_p2  |     |        | icmp_ln61_28  | setlt     | auto                     | 0       |
+|     prev_44_fu_42441_p3       |     |        | prev_44       | select    | auto_sel                 | 0       |
+|     xor_ln58_30_fu_8193_p2    |     |        | xor_ln58_30   | xor       | auto                     | 0       |
+|     sub_ln11_53_fu_8300_p2    |     |        | sub_ln11_53   | sub       | fabric                   | 0       |
+|     add_ln12_53_fu_30026_p2   |     |        | add_ln12_53   | add       | fabric                   | 0       |
+|     add_ln58_58_fu_42454_p2   |     |        | add_ln58_58   | add       | fabric                   | 0       |
+|     sum_44_fu_42464_p2        |     |        | sum_44        | add       | fabric                   | 0       |
+|     icmp_ln61_29_fu_42470_p2  |     |        | icmp_ln61_29  | setlt     | auto                     | 0       |
+|     prev_45_fu_42476_p3       |     |        | prev_45       | select    | auto_sel                 | 0       |
+|     xor_ln58_31_fu_8380_p2    |     |        | xor_ln58_31   | xor       | auto                     | 0       |
+|     sub_ln11_54_fu_8487_p2    |     |        | sub_ln11_54   | sub       | fabric                   | 0       |
+|     add_ln12_54_fu_30138_p2   |     |        | add_ln12_54   | add       | fabric                   | 0       |
+|     add_ln58_60_fu_42489_p2   |     |        | add_ln58_60   | add       | fabric                   | 0       |
+|     sum_45_fu_42499_p2        |     |        | sum_45        | add       | fabric                   | 0       |
+|     icmp_ln61_30_fu_42505_p2  |     |        | icmp_ln61_30  | setlt     | auto                     | 0       |
+|     prev_46_fu_42511_p3       |     |        | prev_46       | select    | auto_sel                 | 0       |
+|     xor_ln58_32_fu_8567_p2    |     |        | xor_ln58_32   | xor       | auto                     | 0       |
+|     sub_ln11_55_fu_8674_p2    |     |        | sub_ln11_55   | sub       | fabric                   | 0       |
+|     add_ln12_55_fu_30250_p2   |     |        | add_ln12_55   | add       | fabric                   | 0       |
+|     add_ln58_62_fu_42524_p2   |     |        | add_ln58_62   | add       | fabric                   | 0       |
+|     sum_46_fu_42534_p2        |     |        | sum_46        | add       | fabric                   | 0       |
+|     icmp_ln61_31_fu_42540_p2  |     |        | icmp_ln61_31  | setlt     | auto                     | 0       |
+|     prev_47_fu_42546_p3       |     |        | prev_47       | select    | auto_sel                 | 0       |
+|     xor_ln58_33_fu_8754_p2    |     |        | xor_ln58_33   | xor       | auto                     | 0       |
+|     sub_ln11_56_fu_8861_p2    |     |        | sub_ln11_56   | sub       | fabric                   | 0       |
+|     add_ln12_56_fu_30362_p2   |     |        | add_ln12_56   | add       | fabric                   | 0       |
+|     add_ln58_64_fu_42559_p2   |     |        | add_ln58_64   | add       | fabric                   | 0       |
+|     sum_47_fu_42569_p2        |     |        | sum_47        | add       | fabric                   | 0       |
+|     icmp_ln61_32_fu_42575_p2  |     |        | icmp_ln61_32  | setlt     | auto                     | 0       |
+|     prev_48_fu_42581_p3       |     |        | prev_48       | select    | auto_sel                 | 0       |
+|     xor_ln58_34_fu_8941_p2    |     |        | xor_ln58_34   | xor       | auto                     | 0       |
+|     sub_ln11_57_fu_9048_p2    |     |        | sub_ln11_57   | sub       | fabric                   | 0       |
+|     add_ln12_57_fu_30474_p2   |     |        | add_ln12_57   | add       | fabric                   | 0       |
+|     add_ln58_66_fu_42594_p2   |     |        | add_ln58_66   | add       | fabric                   | 0       |
+|     sum_48_fu_42604_p2        |     |        | sum_48        | add       | fabric                   | 0       |
+|     icmp_ln61_33_fu_42610_p2  |     |        | icmp_ln61_33  | setlt     | auto                     | 0       |
+|     prev_49_fu_42616_p3       |     |        | prev_49       | select    | auto_sel                 | 0       |
+|     xor_ln58_35_fu_9128_p2    |     |        | xor_ln58_35   | xor       | auto                     | 0       |
+|     sub_ln11_58_fu_9235_p2    |     |        | sub_ln11_58   | sub       | fabric                   | 0       |
+|     add_ln12_58_fu_30586_p2   |     |        | add_ln12_58   | add       | fabric                   | 0       |
+|     add_ln58_68_fu_42629_p2   |     |        | add_ln58_68   | add       | fabric                   | 0       |
+|     sum_49_fu_42639_p2        |     |        | sum_49        | add       | fabric                   | 0       |
+|     icmp_ln61_34_fu_42645_p2  |     |        | icmp_ln61_34  | setlt     | auto                     | 0       |
+|     prev_50_fu_42651_p3       |     |        | prev_50       | select    | auto_sel                 | 0       |
+|     xor_ln58_36_fu_9315_p2    |     |        | xor_ln58_36   | xor       | auto                     | 0       |
+|     sub_ln11_59_fu_9422_p2    |     |        | sub_ln11_59   | sub       | fabric                   | 0       |
+|     add_ln12_59_fu_30698_p2   |     |        | add_ln12_59   | add       | fabric                   | 0       |
+|     add_ln58_70_fu_42664_p2   |     |        | add_ln58_70   | add       | fabric                   | 0       |
+|     sum_50_fu_42674_p2        |     |        | sum_50        | add       | fabric                   | 0       |
+|     icmp_ln61_35_fu_42680_p2  |     |        | icmp_ln61_35  | setlt     | auto                     | 0       |
+|     prev_51_fu_42686_p3       |     |        | prev_51       | select    | auto_sel                 | 0       |
+|     xor_ln58_37_fu_9502_p2    |     |        | xor_ln58_37   | xor       | auto                     | 0       |
+|     sub_ln11_60_fu_9609_p2    |     |        | sub_ln11_60   | sub       | fabric                   | 0       |
+|     add_ln12_60_fu_30810_p2   |     |        | add_ln12_60   | add       | fabric                   | 0       |
+|     add_ln58_72_fu_42699_p2   |     |        | add_ln58_72   | add       | fabric                   | 0       |
+|     sum_51_fu_42709_p2        |     |        | sum_51        | add       | fabric                   | 0       |
+|     icmp_ln61_36_fu_42715_p2  |     |        | icmp_ln61_36  | setlt     | auto                     | 0       |
+|     prev_52_fu_42721_p3       |     |        | prev_52       | select    | auto_sel                 | 0       |
+|     xor_ln58_38_fu_9689_p2    |     |        | xor_ln58_38   | xor       | auto                     | 0       |
+|     sub_ln11_61_fu_9796_p2    |     |        | sub_ln11_61   | sub       | fabric                   | 0       |
+|     add_ln12_61_fu_30922_p2   |     |        | add_ln12_61   | add       | fabric                   | 0       |
+|     add_ln58_74_fu_42734_p2   |     |        | add_ln58_74   | add       | fabric                   | 0       |
+|     sum_52_fu_42744_p2        |     |        | sum_52        | add       | fabric                   | 0       |
+|     icmp_ln61_37_fu_42750_p2  |     |        | icmp_ln61_37  | setlt     | auto                     | 0       |
+|     prev_53_fu_42756_p3       |     |        | prev_53       | select    | auto_sel                 | 0       |
+|     xor_ln58_39_fu_9876_p2    |     |        | xor_ln58_39   | xor       | auto                     | 0       |
+|     sub_ln11_62_fu_9983_p2    |     |        | sub_ln11_62   | sub       | fabric                   | 0       |
+|     add_ln12_62_fu_31034_p2   |     |        | add_ln12_62   | add       | fabric                   | 0       |
+|     add_ln58_76_fu_42769_p2   |     |        | add_ln58_76   | add       | fabric                   | 0       |
+|     sum_53_fu_42779_p2        |     |        | sum_53        | add       | fabric                   | 0       |
+|     icmp_ln61_38_fu_42785_p2  |     |        | icmp_ln61_38  | setlt     | auto                     | 0       |
+|     prev_54_fu_42791_p3       |     |        | prev_54       | select    | auto_sel                 | 0       |
+|     xor_ln58_40_fu_10063_p2   |     |        | xor_ln58_40   | xor       | auto                     | 0       |
+|     sub_ln11_63_fu_10170_p2   |     |        | sub_ln11_63   | sub       | fabric                   | 0       |
+|     add_ln12_63_fu_31146_p2   |     |        | add_ln12_63   | add       | fabric                   | 0       |
+|     add_ln58_78_fu_42804_p2   |     |        | add_ln58_78   | add       | fabric                   | 0       |
+|     sum_54_fu_42814_p2        |     |        | sum_54        | add       | fabric                   | 0       |
+|     icmp_ln61_39_fu_42820_p2  |     |        | icmp_ln61_39  | setlt     | auto                     | 0       |
+|     prev_55_fu_42826_p3       |     |        | prev_55       | select    | auto_sel                 | 0       |
+|     xor_ln58_41_fu_10250_p2   |     |        | xor_ln58_41   | xor       | auto                     | 0       |
+|     sub_ln11_64_fu_10357_p2   |     |        | sub_ln11_64   | sub       | fabric                   | 0       |
+|     add_ln12_64_fu_31258_p2   |     |        | add_ln12_64   | add       | fabric                   | 0       |
+|     add_ln58_80_fu_42839_p2   |     |        | add_ln58_80   | add       | fabric                   | 0       |
+|     sum_55_fu_42849_p2        |     |        | sum_55        | add       | fabric                   | 0       |
+|     icmp_ln61_40_fu_42855_p2  |     |        | icmp_ln61_40  | setlt     | auto                     | 0       |
+|     prev_56_fu_42861_p3       |     |        | prev_56       | select    | auto_sel                 | 0       |
+|     xor_ln58_42_fu_10437_p2   |     |        | xor_ln58_42   | xor       | auto                     | 0       |
+|     sub_ln11_65_fu_10544_p2   |     |        | sub_ln11_65   | sub       | fabric                   | 0       |
+|     add_ln12_65_fu_31370_p2   |     |        | add_ln12_65   | add       | fabric                   | 0       |
+|     add_ln58_82_fu_42874_p2   |     |        | add_ln58_82   | add       | fabric                   | 0       |
+|     sum_56_fu_42884_p2        |     |        | sum_56        | add       | fabric                   | 0       |
+|     icmp_ln61_41_fu_42890_p2  |     |        | icmp_ln61_41  | setlt     | auto                     | 0       |
+|     prev_57_fu_42896_p3       |     |        | prev_57       | select    | auto_sel                 | 0       |
+|     xor_ln58_43_fu_10624_p2   |     |        | xor_ln58_43   | xor       | auto                     | 0       |
+|     sub_ln11_66_fu_10731_p2   |     |        | sub_ln11_66   | sub       | fabric                   | 0       |
+|     add_ln12_66_fu_31482_p2   |     |        | add_ln12_66   | add       | fabric                   | 0       |
+|     add_ln58_84_fu_42909_p2   |     |        | add_ln58_84   | add       | fabric                   | 0       |
+|     sum_57_fu_42919_p2        |     |        | sum_57        | add       | fabric                   | 0       |
+|     icmp_ln61_42_fu_42925_p2  |     |        | icmp_ln61_42  | setlt     | auto                     | 0       |
+|     prev_58_fu_42931_p3       |     |        | prev_58       | select    | auto_sel                 | 0       |
+|     xor_ln58_44_fu_10811_p2   |     |        | xor_ln58_44   | xor       | auto                     | 0       |
+|     sub_ln11_67_fu_10918_p2   |     |        | sub_ln11_67   | sub       | fabric                   | 0       |
+|     add_ln12_67_fu_31594_p2   |     |        | add_ln12_67   | add       | fabric                   | 0       |
+|     add_ln58_86_fu_42944_p2   |     |        | add_ln58_86   | add       | fabric                   | 0       |
+|     sum_58_fu_42954_p2        |     |        | sum_58        | add       | fabric                   | 0       |
+|     icmp_ln61_43_fu_42960_p2  |     |        | icmp_ln61_43  | setlt     | auto                     | 0       |
+|     prev_59_fu_42966_p3       |     |        | prev_59       | select    | auto_sel                 | 0       |
+|     xor_ln58_45_fu_10998_p2   |     |        | xor_ln58_45   | xor       | auto                     | 0       |
+|     sub_ln11_68_fu_11105_p2   |     |        | sub_ln11_68   | sub       | fabric                   | 0       |
+|     add_ln12_68_fu_31706_p2   |     |        | add_ln12_68   | add       | fabric                   | 0       |
+|     add_ln58_88_fu_42979_p2   |     |        | add_ln58_88   | add       | fabric                   | 0       |
+|     sum_59_fu_42989_p2        |     |        | sum_59        | add       | fabric                   | 0       |
+|     icmp_ln61_44_fu_42995_p2  |     |        | icmp_ln61_44  | setlt     | auto                     | 0       |
+|     prev_60_fu_43001_p3       |     |        | prev_60       | select    | auto_sel                 | 0       |
+|     xor_ln58_46_fu_11185_p2   |     |        | xor_ln58_46   | xor       | auto                     | 0       |
+|     sub_ln11_69_fu_11292_p2   |     |        | sub_ln11_69   | sub       | fabric                   | 0       |
+|     add_ln12_69_fu_31818_p2   |     |        | add_ln12_69   | add       | fabric                   | 0       |
+|     add_ln58_90_fu_43014_p2   |     |        | add_ln58_90   | add       | fabric                   | 0       |
+|     sum_60_fu_43024_p2        |     |        | sum_60        | add       | fabric                   | 0       |
+|     icmp_ln61_45_fu_43030_p2  |     |        | icmp_ln61_45  | setlt     | auto                     | 0       |
+|     prev_61_fu_43036_p3       |     |        | prev_61       | select    | auto_sel                 | 0       |
+|     xor_ln58_47_fu_11372_p2   |     |        | xor_ln58_47   | xor       | auto                     | 0       |
+|     sub_ln11_70_fu_11479_p2   |     |        | sub_ln11_70   | sub       | fabric                   | 0       |
+|     add_ln12_70_fu_31930_p2   |     |        | add_ln12_70   | add       | fabric                   | 0       |
+|     add_ln58_92_fu_43049_p2   |     |        | add_ln58_92   | add       | fabric                   | 0       |
+|     sum_61_fu_43059_p2        |     |        | sum_61        | add       | fabric                   | 0       |
+|     icmp_ln61_46_fu_43065_p2  |     |        | icmp_ln61_46  | setlt     | auto                     | 0       |
+|     prev_62_fu_43071_p3       |     |        | prev_62       | select    | auto_sel                 | 0       |
+|     xor_ln58_48_fu_11559_p2   |     |        | xor_ln58_48   | xor       | auto                     | 0       |
+|     sub_ln11_71_fu_11666_p2   |     |        | sub_ln11_71   | sub       | fabric                   | 0       |
+|     add_ln12_71_fu_32042_p2   |     |        | add_ln12_71   | add       | fabric                   | 0       |
+|     add_ln58_94_fu_43084_p2   |     |        | add_ln58_94   | add       | fabric                   | 0       |
+|     sum_62_fu_43094_p2        |     |        | sum_62        | add       | fabric                   | 0       |
+|     icmp_ln61_47_fu_43100_p2  |     |        | icmp_ln61_47  | setlt     | auto                     | 0       |
+|     prev_63_fu_43106_p3       |     |        | prev_63       | select    | auto_sel                 | 0       |
+|     xor_ln58_49_fu_11746_p2   |     |        | xor_ln58_49   | xor       | auto                     | 0       |
+|     sub_ln11_72_fu_11853_p2   |     |        | sub_ln11_72   | sub       | fabric                   | 0       |
+|     add_ln12_72_fu_32154_p2   |     |        | add_ln12_72   | add       | fabric                   | 0       |
+|     add_ln58_96_fu_43119_p2   |     |        | add_ln58_96   | add       | fabric                   | 0       |
+|     sum_63_fu_43129_p2        |     |        | sum_63        | add       | fabric                   | 0       |
+|     icmp_ln61_48_fu_43135_p2  |     |        | icmp_ln61_48  | setlt     | auto                     | 0       |
+|     prev_64_fu_43141_p3       |     |        | prev_64       | select    | auto_sel                 | 0       |
+|     xor_ln58_50_fu_11933_p2   |     |        | xor_ln58_50   | xor       | auto                     | 0       |
+|     sub_ln11_73_fu_12040_p2   |     |        | sub_ln11_73   | sub       | fabric                   | 0       |
+|     add_ln12_73_fu_32266_p2   |     |        | add_ln12_73   | add       | fabric                   | 0       |
+|     add_ln58_98_fu_43154_p2   |     |        | add_ln58_98   | add       | fabric                   | 0       |
+|     sum_64_fu_43164_p2        |     |        | sum_64        | add       | fabric                   | 0       |
+|     icmp_ln61_49_fu_43170_p2  |     |        | icmp_ln61_49  | setlt     | auto                     | 0       |
+|     prev_65_fu_43176_p3       |     |        | prev_65       | select    | auto_sel                 | 0       |
+|     xor_ln58_51_fu_12120_p2   |     |        | xor_ln58_51   | xor       | auto                     | 0       |
+|     sub_ln11_74_fu_12227_p2   |     |        | sub_ln11_74   | sub       | fabric                   | 0       |
+|     add_ln12_74_fu_32378_p2   |     |        | add_ln12_74   | add       | fabric                   | 0       |
+|     add_ln58_100_fu_43189_p2  |     |        | add_ln58_100  | add       | fabric                   | 0       |
+|     sum_65_fu_43199_p2        |     |        | sum_65        | add       | fabric                   | 0       |
+|     icmp_ln61_50_fu_43205_p2  |     |        | icmp_ln61_50  | setlt     | auto                     | 0       |
+|     prev_66_fu_43211_p3       |     |        | prev_66       | select    | auto_sel                 | 0       |
+|     xor_ln58_52_fu_12307_p2   |     |        | xor_ln58_52   | xor       | auto                     | 0       |
+|     sub_ln11_75_fu_12414_p2   |     |        | sub_ln11_75   | sub       | fabric                   | 0       |
+|     add_ln12_75_fu_32490_p2   |     |        | add_ln12_75   | add       | fabric                   | 0       |
+|     add_ln58_102_fu_43224_p2  |     |        | add_ln58_102  | add       | fabric                   | 0       |
+|     sum_66_fu_43234_p2        |     |        | sum_66        | add       | fabric                   | 0       |
+|     icmp_ln61_51_fu_43240_p2  |     |        | icmp_ln61_51  | setlt     | auto                     | 0       |
+|     prev_67_fu_43246_p3       |     |        | prev_67       | select    | auto_sel                 | 0       |
+|     xor_ln58_53_fu_12494_p2   |     |        | xor_ln58_53   | xor       | auto                     | 0       |
+|     sub_ln11_76_fu_12601_p2   |     |        | sub_ln11_76   | sub       | fabric                   | 0       |
+|     add_ln12_76_fu_32602_p2   |     |        | add_ln12_76   | add       | fabric                   | 0       |
+|     add_ln58_104_fu_43259_p2  |     |        | add_ln58_104  | add       | fabric                   | 0       |
+|     sum_67_fu_43269_p2        |     |        | sum_67        | add       | fabric                   | 0       |
+|     icmp_ln61_52_fu_43275_p2  |     |        | icmp_ln61_52  | setlt     | auto                     | 0       |
+|     prev_68_fu_43281_p3       |     |        | prev_68       | select    | auto_sel                 | 0       |
+|     xor_ln58_54_fu_12681_p2   |     |        | xor_ln58_54   | xor       | auto                     | 0       |
+|     sub_ln11_77_fu_12788_p2   |     |        | sub_ln11_77   | sub       | fabric                   | 0       |
+|     add_ln12_77_fu_32714_p2   |     |        | add_ln12_77   | add       | fabric                   | 0       |
+|     add_ln58_106_fu_43294_p2  |     |        | add_ln58_106  | add       | fabric                   | 0       |
+|     sum_68_fu_43304_p2        |     |        | sum_68        | add       | fabric                   | 0       |
+|     icmp_ln61_53_fu_43310_p2  |     |        | icmp_ln61_53  | setlt     | auto                     | 0       |
+|     prev_69_fu_43316_p3       |     |        | prev_69       | select    | auto_sel                 | 0       |
+|     xor_ln58_55_fu_12868_p2   |     |        | xor_ln58_55   | xor       | auto                     | 0       |
+|     sub_ln11_78_fu_12975_p2   |     |        | sub_ln11_78   | sub       | fabric                   | 0       |
+|     add_ln12_78_fu_32826_p2   |     |        | add_ln12_78   | add       | fabric                   | 0       |
+|     add_ln58_108_fu_43329_p2  |     |        | add_ln58_108  | add       | fabric                   | 0       |
+|     sum_69_fu_43339_p2        |     |        | sum_69        | add       | fabric                   | 0       |
+|     icmp_ln61_54_fu_43345_p2  |     |        | icmp_ln61_54  | setlt     | auto                     | 0       |
+|     prev_70_fu_43351_p3       |     |        | prev_70       | select    | auto_sel                 | 0       |
+|     xor_ln58_56_fu_13055_p2   |     |        | xor_ln58_56   | xor       | auto                     | 0       |
+|     sub_ln11_79_fu_13162_p2   |     |        | sub_ln11_79   | sub       | fabric                   | 0       |
+|     add_ln12_79_fu_32938_p2   |     |        | add_ln12_79   | add       | fabric                   | 0       |
+|     add_ln58_110_fu_43364_p2  |     |        | add_ln58_110  | add       | fabric                   | 0       |
+|     sum_70_fu_43374_p2        |     |        | sum_70        | add       | fabric                   | 0       |
+|     icmp_ln61_55_fu_43380_p2  |     |        | icmp_ln61_55  | setlt     | auto                     | 0       |
+|     prev_71_fu_43386_p3       |     |        | prev_71       | select    | auto_sel                 | 0       |
+|     xor_ln58_57_fu_13242_p2   |     |        | xor_ln58_57   | xor       | auto                     | 0       |
+|     sub_ln11_80_fu_13349_p2   |     |        | sub_ln11_80   | sub       | fabric                   | 0       |
+|     add_ln12_80_fu_33050_p2   |     |        | add_ln12_80   | add       | fabric                   | 0       |
+|     add_ln58_112_fu_43399_p2  |     |        | add_ln58_112  | add       | fabric                   | 0       |
+|     sum_71_fu_43409_p2        |     |        | sum_71        | add       | fabric                   | 0       |
+|     icmp_ln61_56_fu_43415_p2  |     |        | icmp_ln61_56  | setlt     | auto                     | 0       |
+|     prev_72_fu_43421_p3       |     |        | prev_72       | select    | auto_sel                 | 0       |
+|     xor_ln58_58_fu_13429_p2   |     |        | xor_ln58_58   | xor       | auto                     | 0       |
+|     sub_ln11_81_fu_13536_p2   |     |        | sub_ln11_81   | sub       | fabric                   | 0       |
+|     add_ln12_81_fu_33162_p2   |     |        | add_ln12_81   | add       | fabric                   | 0       |
+|     add_ln58_114_fu_43434_p2  |     |        | add_ln58_114  | add       | fabric                   | 0       |
+|     sum_72_fu_43444_p2        |     |        | sum_72        | add       | fabric                   | 0       |
+|     icmp_ln61_57_fu_43450_p2  |     |        | icmp_ln61_57  | setlt     | auto                     | 0       |
+|     prev_73_fu_43456_p3       |     |        | prev_73       | select    | auto_sel                 | 0       |
+|     xor_ln58_59_fu_13616_p2   |     |        | xor_ln58_59   | xor       | auto                     | 0       |
+|     sub_ln11_82_fu_13723_p2   |     |        | sub_ln11_82   | sub       | fabric                   | 0       |
+|     add_ln12_82_fu_33274_p2   |     |        | add_ln12_82   | add       | fabric                   | 0       |
+|     add_ln58_116_fu_43469_p2  |     |        | add_ln58_116  | add       | fabric                   | 0       |
+|     sum_73_fu_43479_p2        |     |        | sum_73        | add       | fabric                   | 0       |
+|     icmp_ln61_58_fu_43485_p2  |     |        | icmp_ln61_58  | setlt     | auto                     | 0       |
+|     prev_74_fu_43491_p3       |     |        | prev_74       | select    | auto_sel                 | 0       |
+|     xor_ln58_60_fu_13803_p2   |     |        | xor_ln58_60   | xor       | auto                     | 0       |
+|     sub_ln11_83_fu_13910_p2   |     |        | sub_ln11_83   | sub       | fabric                   | 0       |
+|     add_ln12_83_fu_33386_p2   |     |        | add_ln12_83   | add       | fabric                   | 0       |
+|     add_ln58_118_fu_43504_p2  |     |        | add_ln58_118  | add       | fabric                   | 0       |
+|     sum_74_fu_43514_p2        |     |        | sum_74        | add       | fabric                   | 0       |
+|     icmp_ln61_59_fu_43520_p2  |     |        | icmp_ln61_59  | setlt     | auto                     | 0       |
+|     prev_75_fu_43526_p3       |     |        | prev_75       | select    | auto_sel                 | 0       |
+|     xor_ln58_61_fu_13990_p2   |     |        | xor_ln58_61   | xor       | auto                     | 0       |
+|     sub_ln11_84_fu_14097_p2   |     |        | sub_ln11_84   | sub       | fabric                   | 0       |
+|     add_ln12_84_fu_33498_p2   |     |        | add_ln12_84   | add       | fabric                   | 0       |
+|     add_ln58_120_fu_43539_p2  |     |        | add_ln58_120  | add       | fabric                   | 0       |
+|     sum_75_fu_43549_p2        |     |        | sum_75        | add       | fabric                   | 0       |
+|     icmp_ln61_60_fu_43555_p2  |     |        | icmp_ln61_60  | setlt     | auto                     | 0       |
+|     prev_76_fu_43561_p3       |     |        | prev_76       | select    | auto_sel                 | 0       |
+|     xor_ln58_62_fu_14177_p2   |     |        | xor_ln58_62   | xor       | auto                     | 0       |
+|     sub_ln11_85_fu_14284_p2   |     |        | sub_ln11_85   | sub       | fabric                   | 0       |
+|     add_ln12_85_fu_33610_p2   |     |        | add_ln12_85   | add       | fabric                   | 0       |
+|     add_ln58_122_fu_43574_p2  |     |        | add_ln58_122  | add       | fabric                   | 0       |
+|     sum_76_fu_43584_p2        |     |        | sum_76        | add       | fabric                   | 0       |
+|     icmp_ln61_61_fu_43590_p2  |     |        | icmp_ln61_61  | setlt     | auto                     | 0       |
+|     prev_77_fu_43596_p3       |     |        | prev_77       | select    | auto_sel                 | 0       |
+|     xor_ln58_63_fu_14364_p2   |     |        | xor_ln58_63   | xor       | auto                     | 0       |
+|     sub_ln11_86_fu_14471_p2   |     |        | sub_ln11_86   | sub       | fabric                   | 0       |
+|     add_ln12_86_fu_33722_p2   |     |        | add_ln12_86   | add       | fabric                   | 0       |
+|     add_ln58_124_fu_43609_p2  |     |        | add_ln58_124  | add       | fabric                   | 0       |
+|     sum_77_fu_43619_p2        |     |        | sum_77        | add       | fabric                   | 0       |
+|     icmp_ln61_62_fu_43625_p2  |     |        | icmp_ln61_62  | setlt     | auto                     | 0       |
+|     prev_78_fu_43631_p3       |     |        | prev_78       | select    | auto_sel                 | 0       |
+|     xor_ln58_64_fu_14551_p2   |     |        | xor_ln58_64   | xor       | auto                     | 0       |
+|     sub_ln11_87_fu_14658_p2   |     |        | sub_ln11_87   | sub       | fabric                   | 0       |
+|     add_ln12_87_fu_33834_p2   |     |        | add_ln12_87   | add       | fabric                   | 0       |
+|     add_ln58_126_fu_43644_p2  |     |        | add_ln58_126  | add       | fabric                   | 0       |
+|     sum_78_fu_43654_p2        |     |        | sum_78        | add       | fabric                   | 0       |
+|     icmp_ln61_63_fu_43660_p2  |     |        | icmp_ln61_63  | setlt     | auto                     | 0       |
+|     prev_79_fu_43666_p3       |     |        | prev_79       | select    | auto_sel                 | 0       |
+|     xor_ln58_65_fu_14738_p2   |     |        | xor_ln58_65   | xor       | auto                     | 0       |
+|     sub_ln11_88_fu_14845_p2   |     |        | sub_ln11_88   | sub       | fabric                   | 0       |
+|     add_ln12_88_fu_33946_p2   |     |        | add_ln12_88   | add       | fabric                   | 0       |
+|     add_ln58_128_fu_43679_p2  |     |        | add_ln58_128  | add       | fabric                   | 0       |
+|     sum_79_fu_43689_p2        |     |        | sum_79        | add       | fabric                   | 0       |
+|     icmp_ln61_64_fu_43695_p2  |     |        | icmp_ln61_64  | setlt     | auto                     | 0       |
+|     prev_80_fu_43701_p3       |     |        | prev_80       | select    | auto_sel                 | 0       |
+|     xor_ln58_66_fu_14925_p2   |     |        | xor_ln58_66   | xor       | auto                     | 0       |
+|     sub_ln11_89_fu_15032_p2   |     |        | sub_ln11_89   | sub       | fabric                   | 0       |
+|     add_ln12_89_fu_34058_p2   |     |        | add_ln12_89   | add       | fabric                   | 0       |
+|     add_ln58_130_fu_43714_p2  |     |        | add_ln58_130  | add       | fabric                   | 0       |
+|     sum_80_fu_43724_p2        |     |        | sum_80        | add       | fabric                   | 0       |
+|     icmp_ln61_65_fu_43730_p2  |     |        | icmp_ln61_65  | setlt     | auto                     | 0       |
+|     prev_81_fu_43736_p3       |     |        | prev_81       | select    | auto_sel                 | 0       |
+|     xor_ln58_67_fu_15112_p2   |     |        | xor_ln58_67   | xor       | auto                     | 0       |
+|     sub_ln11_90_fu_15219_p2   |     |        | sub_ln11_90   | sub       | fabric                   | 0       |
+|     add_ln12_90_fu_34170_p2   |     |        | add_ln12_90   | add       | fabric                   | 0       |
+|     add_ln58_132_fu_43749_p2  |     |        | add_ln58_132  | add       | fabric                   | 0       |
+|     sum_81_fu_43759_p2        |     |        | sum_81        | add       | fabric                   | 0       |
+|     icmp_ln61_66_fu_43765_p2  |     |        | icmp_ln61_66  | setlt     | auto                     | 0       |
+|     prev_82_fu_43771_p3       |     |        | prev_82       | select    | auto_sel                 | 0       |
+|     xor_ln58_68_fu_15299_p2   |     |        | xor_ln58_68   | xor       | auto                     | 0       |
+|     sub_ln11_91_fu_15406_p2   |     |        | sub_ln11_91   | sub       | fabric                   | 0       |
+|     add_ln12_91_fu_34282_p2   |     |        | add_ln12_91   | add       | fabric                   | 0       |
+|     add_ln58_134_fu_43784_p2  |     |        | add_ln58_134  | add       | fabric                   | 0       |
+|     sum_82_fu_43794_p2        |     |        | sum_82        | add       | fabric                   | 0       |
+|     icmp_ln61_67_fu_43800_p2  |     |        | icmp_ln61_67  | setlt     | auto                     | 0       |
+|     prev_83_fu_43806_p3       |     |        | prev_83       | select    | auto_sel                 | 0       |
+|     xor_ln58_69_fu_15486_p2   |     |        | xor_ln58_69   | xor       | auto                     | 0       |
+|     sub_ln11_92_fu_15593_p2   |     |        | sub_ln11_92   | sub       | fabric                   | 0       |
+|     add_ln12_92_fu_34394_p2   |     |        | add_ln12_92   | add       | fabric                   | 0       |
+|     add_ln58_136_fu_43819_p2  |     |        | add_ln58_136  | add       | fabric                   | 0       |
+|     sum_83_fu_43829_p2        |     |        | sum_83        | add       | fabric                   | 0       |
+|     icmp_ln61_68_fu_43835_p2  |     |        | icmp_ln61_68  | setlt     | auto                     | 0       |
+|     prev_84_fu_43841_p3       |     |        | prev_84       | select    | auto_sel                 | 0       |
+|     xor_ln58_70_fu_15673_p2   |     |        | xor_ln58_70   | xor       | auto                     | 0       |
+|     sub_ln11_93_fu_15780_p2   |     |        | sub_ln11_93   | sub       | fabric                   | 0       |
+|     add_ln12_93_fu_34506_p2   |     |        | add_ln12_93   | add       | fabric                   | 0       |
+|     add_ln58_138_fu_43854_p2  |     |        | add_ln58_138  | add       | fabric                   | 0       |
+|     sum_84_fu_43864_p2        |     |        | sum_84        | add       | fabric                   | 0       |
+|     icmp_ln61_69_fu_43870_p2  |     |        | icmp_ln61_69  | setlt     | auto                     | 0       |
+|     prev_85_fu_43876_p3       |     |        | prev_85       | select    | auto_sel                 | 0       |
+|     xor_ln58_71_fu_15860_p2   |     |        | xor_ln58_71   | xor       | auto                     | 0       |
+|     sub_ln11_94_fu_15967_p2   |     |        | sub_ln11_94   | sub       | fabric                   | 0       |
+|     add_ln12_94_fu_34618_p2   |     |        | add_ln12_94   | add       | fabric                   | 0       |
+|     add_ln58_140_fu_43889_p2  |     |        | add_ln58_140  | add       | fabric                   | 0       |
+|     sum_85_fu_43899_p2        |     |        | sum_85        | add       | fabric                   | 0       |
+|     icmp_ln61_70_fu_43905_p2  |     |        | icmp_ln61_70  | setlt     | auto                     | 0       |
+|     prev_86_fu_43911_p3       |     |        | prev_86       | select    | auto_sel                 | 0       |
+|     xor_ln58_72_fu_16047_p2   |     |        | xor_ln58_72   | xor       | auto                     | 0       |
+|     sub_ln11_95_fu_16154_p2   |     |        | sub_ln11_95   | sub       | fabric                   | 0       |
+|     add_ln12_95_fu_34730_p2   |     |        | add_ln12_95   | add       | fabric                   | 0       |
+|     add_ln58_142_fu_43924_p2  |     |        | add_ln58_142  | add       | fabric                   | 0       |
+|     sum_86_fu_43934_p2        |     |        | sum_86        | add       | fabric                   | 0       |
+|     icmp_ln61_71_fu_43940_p2  |     |        | icmp_ln61_71  | setlt     | auto                     | 0       |
+|     prev_87_fu_43946_p3       |     |        | prev_87       | select    | auto_sel                 | 0       |
+|     xor_ln58_73_fu_16234_p2   |     |        | xor_ln58_73   | xor       | auto                     | 0       |
+|     sub_ln11_96_fu_16341_p2   |     |        | sub_ln11_96   | sub       | fabric                   | 0       |
+|     add_ln12_96_fu_34842_p2   |     |        | add_ln12_96   | add       | fabric                   | 0       |
+|     add_ln58_144_fu_43959_p2  |     |        | add_ln58_144  | add       | fabric                   | 0       |
+|     sum_87_fu_43969_p2        |     |        | sum_87        | add       | fabric                   | 0       |
+|     icmp_ln61_72_fu_43975_p2  |     |        | icmp_ln61_72  | setlt     | auto                     | 0       |
+|     prev_88_fu_43981_p3       |     |        | prev_88       | select    | auto_sel                 | 0       |
+|     xor_ln58_74_fu_16421_p2   |     |        | xor_ln58_74   | xor       | auto                     | 0       |
+|     sub_ln11_97_fu_16528_p2   |     |        | sub_ln11_97   | sub       | fabric                   | 0       |
+|     add_ln12_97_fu_34954_p2   |     |        | add_ln12_97   | add       | fabric                   | 0       |
+|     add_ln58_146_fu_43994_p2  |     |        | add_ln58_146  | add       | fabric                   | 0       |
+|     sum_88_fu_44004_p2        |     |        | sum_88        | add       | fabric                   | 0       |
+|     icmp_ln61_73_fu_44010_p2  |     |        | icmp_ln61_73  | setlt     | auto                     | 0       |
+|     prev_89_fu_44016_p3       |     |        | prev_89       | select    | auto_sel                 | 0       |
+|     xor_ln58_75_fu_16608_p2   |     |        | xor_ln58_75   | xor       | auto                     | 0       |
+|     sub_ln11_98_fu_16715_p2   |     |        | sub_ln11_98   | sub       | fabric                   | 0       |
+|     add_ln12_98_fu_35066_p2   |     |        | add_ln12_98   | add       | fabric                   | 0       |
+|     add_ln58_148_fu_44029_p2  |     |        | add_ln58_148  | add       | fabric                   | 0       |
+|     sum_89_fu_44039_p2        |     |        | sum_89        | add       | fabric                   | 0       |
+|     icmp_ln61_74_fu_44045_p2  |     |        | icmp_ln61_74  | setlt     | auto                     | 0       |
+|     prev_90_fu_44051_p3       |     |        | prev_90       | select    | auto_sel                 | 0       |
+|     xor_ln58_76_fu_16795_p2   |     |        | xor_ln58_76   | xor       | auto                     | 0       |
+|     sub_ln11_99_fu_16902_p2   |     |        | sub_ln11_99   | sub       | fabric                   | 0       |
+|     add_ln12_99_fu_35178_p2   |     |        | add_ln12_99   | add       | fabric                   | 0       |
+|     add_ln58_150_fu_44064_p2  |     |        | add_ln58_150  | add       | fabric                   | 0       |
+|     sum_90_fu_44074_p2        |     |        | sum_90        | add       | fabric                   | 0       |
+|     icmp_ln61_75_fu_44080_p2  |     |        | icmp_ln61_75  | setlt     | auto                     | 0       |
+|     prev_91_fu_44086_p3       |     |        | prev_91       | select    | auto_sel                 | 0       |
+|     xor_ln58_77_fu_16982_p2   |     |        | xor_ln58_77   | xor       | auto                     | 0       |
+|     sub_ln11_100_fu_17089_p2  |     |        | sub_ln11_100  | sub       | fabric                   | 0       |
+|     add_ln12_100_fu_35290_p2  |     |        | add_ln12_100  | add       | fabric                   | 0       |
+|     add_ln58_152_fu_44099_p2  |     |        | add_ln58_152  | add       | fabric                   | 0       |
+|     sum_91_fu_44109_p2        |     |        | sum_91        | add       | fabric                   | 0       |
+|     icmp_ln61_76_fu_44115_p2  |     |        | icmp_ln61_76  | setlt     | auto                     | 0       |
+|     prev_92_fu_44121_p3       |     |        | prev_92       | select    | auto_sel                 | 0       |
+|     xor_ln58_78_fu_17169_p2   |     |        | xor_ln58_78   | xor       | auto                     | 0       |
+|     sub_ln11_101_fu_17276_p2  |     |        | sub_ln11_101  | sub       | fabric                   | 0       |
+|     add_ln12_101_fu_35402_p2  |     |        | add_ln12_101  | add       | fabric                   | 0       |
+|     add_ln58_154_fu_44134_p2  |     |        | add_ln58_154  | add       | fabric                   | 0       |
+|     sum_92_fu_44144_p2        |     |        | sum_92        | add       | fabric                   | 0       |
+|     icmp_ln61_77_fu_44150_p2  |     |        | icmp_ln61_77  | setlt     | auto                     | 0       |
+|     prev_93_fu_44156_p3       |     |        | prev_93       | select    | auto_sel                 | 0       |
+|     xor_ln58_79_fu_17356_p2   |     |        | xor_ln58_79   | xor       | auto                     | 0       |
+|     sub_ln11_102_fu_17463_p2  |     |        | sub_ln11_102  | sub       | fabric                   | 0       |
+|     add_ln12_102_fu_35514_p2  |     |        | add_ln12_102  | add       | fabric                   | 0       |
+|     add_ln58_156_fu_44169_p2  |     |        | add_ln58_156  | add       | fabric                   | 0       |
+|     sum_93_fu_44179_p2        |     |        | sum_93        | add       | fabric                   | 0       |
+|     icmp_ln61_78_fu_44185_p2  |     |        | icmp_ln61_78  | setlt     | auto                     | 0       |
+|     prev_94_fu_44191_p3       |     |        | prev_94       | select    | auto_sel                 | 0       |
+|     xor_ln58_80_fu_17543_p2   |     |        | xor_ln58_80   | xor       | auto                     | 0       |
+|     sub_ln11_103_fu_17650_p2  |     |        | sub_ln11_103  | sub       | fabric                   | 0       |
+|     add_ln12_103_fu_35626_p2  |     |        | add_ln12_103  | add       | fabric                   | 0       |
+|     add_ln58_158_fu_44204_p2  |     |        | add_ln58_158  | add       | fabric                   | 0       |
+|     sum_94_fu_44214_p2        |     |        | sum_94        | add       | fabric                   | 0       |
+|     icmp_ln61_79_fu_44220_p2  |     |        | icmp_ln61_79  | setlt     | auto                     | 0       |
+|     prev_95_fu_44226_p3       |     |        | prev_95       | select    | auto_sel                 | 0       |
+|     xor_ln58_81_fu_17730_p2   |     |        | xor_ln58_81   | xor       | auto                     | 0       |
+|     sub_ln11_104_fu_17837_p2  |     |        | sub_ln11_104  | sub       | fabric                   | 0       |
+|     add_ln12_104_fu_35738_p2  |     |        | add_ln12_104  | add       | fabric                   | 0       |
+|     add_ln58_160_fu_44239_p2  |     |        | add_ln58_160  | add       | fabric                   | 0       |
+|     sum_95_fu_44249_p2        |     |        | sum_95        | add       | fabric                   | 0       |
+|     icmp_ln61_80_fu_44255_p2  |     |        | icmp_ln61_80  | setlt     | auto                     | 0       |
+|     prev_96_fu_44261_p3       |     |        | prev_96       | select    | auto_sel                 | 0       |
+|     xor_ln58_82_fu_17917_p2   |     |        | xor_ln58_82   | xor       | auto                     | 0       |
+|     sub_ln11_105_fu_18024_p2  |     |        | sub_ln11_105  | sub       | fabric                   | 0       |
+|     add_ln12_105_fu_35850_p2  |     |        | add_ln12_105  | add       | fabric                   | 0       |
+|     add_ln58_162_fu_44274_p2  |     |        | add_ln58_162  | add       | fabric                   | 0       |
+|     sum_96_fu_44284_p2        |     |        | sum_96        | add       | fabric                   | 0       |
+|     icmp_ln61_81_fu_44290_p2  |     |        | icmp_ln61_81  | setlt     | auto                     | 0       |
+|     prev_97_fu_44296_p3       |     |        | prev_97       | select    | auto_sel                 | 0       |
+|     xor_ln58_83_fu_18104_p2   |     |        | xor_ln58_83   | xor       | auto                     | 0       |
+|     sub_ln11_106_fu_18211_p2  |     |        | sub_ln11_106  | sub       | fabric                   | 0       |
+|     add_ln12_106_fu_35962_p2  |     |        | add_ln12_106  | add       | fabric                   | 0       |
+|     add_ln58_164_fu_44309_p2  |     |        | add_ln58_164  | add       | fabric                   | 0       |
+|     sum_97_fu_44319_p2        |     |        | sum_97        | add       | fabric                   | 0       |
+|     icmp_ln61_82_fu_44325_p2  |     |        | icmp_ln61_82  | setlt     | auto                     | 0       |
+|     prev_98_fu_44331_p3       |     |        | prev_98       | select    | auto_sel                 | 0       |
+|     xor_ln58_84_fu_18291_p2   |     |        | xor_ln58_84   | xor       | auto                     | 0       |
+|     sub_ln11_107_fu_18398_p2  |     |        | sub_ln11_107  | sub       | fabric                   | 0       |
+|     add_ln12_107_fu_36074_p2  |     |        | add_ln12_107  | add       | fabric                   | 0       |
+|     add_ln58_166_fu_44344_p2  |     |        | add_ln58_166  | add       | fabric                   | 0       |
+|     sum_98_fu_44354_p2        |     |        | sum_98        | add       | fabric                   | 0       |
+|     icmp_ln61_83_fu_44360_p2  |     |        | icmp_ln61_83  | setlt     | auto                     | 0       |
+|     prev_99_fu_44366_p3       |     |        | prev_99       | select    | auto_sel                 | 0       |
+|     xor_ln58_85_fu_18478_p2   |     |        | xor_ln58_85   | xor       | auto                     | 0       |
+|     sub_ln11_108_fu_18585_p2  |     |        | sub_ln11_108  | sub       | fabric                   | 0       |
+|     add_ln12_108_fu_36186_p2  |     |        | add_ln12_108  | add       | fabric                   | 0       |
+|     add_ln58_168_fu_44379_p2  |     |        | add_ln58_168  | add       | fabric                   | 0       |
+|     sum_99_fu_44389_p2        |     |        | sum_99        | add       | fabric                   | 0       |
+|     icmp_ln61_84_fu_44395_p2  |     |        | icmp_ln61_84  | setlt     | auto                     | 0       |
+|     prev_100_fu_44401_p3      |     |        | prev_100      | select    | auto_sel                 | 0       |
+|     xor_ln58_86_fu_18665_p2   |     |        | xor_ln58_86   | xor       | auto                     | 0       |
+|     sub_ln11_109_fu_18772_p2  |     |        | sub_ln11_109  | sub       | fabric                   | 0       |
+|     add_ln12_109_fu_36298_p2  |     |        | add_ln12_109  | add       | fabric                   | 0       |
+|     add_ln58_170_fu_44414_p2  |     |        | add_ln58_170  | add       | fabric                   | 0       |
+|     sum_100_fu_44424_p2       |     |        | sum_100       | add       | fabric                   | 0       |
+|     icmp_ln61_85_fu_44430_p2  |     |        | icmp_ln61_85  | setlt     | auto                     | 0       |
+|     prev_101_fu_44436_p3      |     |        | prev_101      | select    | auto_sel                 | 0       |
+|     xor_ln58_87_fu_18852_p2   |     |        | xor_ln58_87   | xor       | auto                     | 0       |
+|     sub_ln11_110_fu_18959_p2  |     |        | sub_ln11_110  | sub       | fabric                   | 0       |
+|     add_ln12_110_fu_36410_p2  |     |        | add_ln12_110  | add       | fabric                   | 0       |
+|     add_ln58_172_fu_44449_p2  |     |        | add_ln58_172  | add       | fabric                   | 0       |
+|     sum_101_fu_44459_p2       |     |        | sum_101       | add       | fabric                   | 0       |
+|     icmp_ln61_86_fu_44465_p2  |     |        | icmp_ln61_86  | setlt     | auto                     | 0       |
+|     prev_102_fu_44471_p3      |     |        | prev_102      | select    | auto_sel                 | 0       |
+|     xor_ln58_88_fu_19039_p2   |     |        | xor_ln58_88   | xor       | auto                     | 0       |
+|     sub_ln11_111_fu_19146_p2  |     |        | sub_ln11_111  | sub       | fabric                   | 0       |
+|     add_ln12_111_fu_36522_p2  |     |        | add_ln12_111  | add       | fabric                   | 0       |
+|     add_ln58_174_fu_44484_p2  |     |        | add_ln58_174  | add       | fabric                   | 0       |
+|     sum_102_fu_44494_p2       |     |        | sum_102       | add       | fabric                   | 0       |
+|     icmp_ln61_87_fu_44500_p2  |     |        | icmp_ln61_87  | setlt     | auto                     | 0       |
+|     prev_103_fu_44506_p3      |     |        | prev_103      | select    | auto_sel                 | 0       |
+|     xor_ln58_89_fu_19226_p2   |     |        | xor_ln58_89   | xor       | auto                     | 0       |
+|     sub_ln11_112_fu_19333_p2  |     |        | sub_ln11_112  | sub       | fabric                   | 0       |
+|     add_ln12_112_fu_36634_p2  |     |        | add_ln12_112  | add       | fabric                   | 0       |
+|     add_ln58_176_fu_44519_p2  |     |        | add_ln58_176  | add       | fabric                   | 0       |
+|     sum_103_fu_44529_p2       |     |        | sum_103       | add       | fabric                   | 0       |
+|     icmp_ln61_88_fu_44535_p2  |     |        | icmp_ln61_88  | setlt     | auto                     | 0       |
+|     prev_104_fu_44541_p3      |     |        | prev_104      | select    | auto_sel                 | 0       |
+|     xor_ln58_90_fu_19413_p2   |     |        | xor_ln58_90   | xor       | auto                     | 0       |
+|     sub_ln11_113_fu_19520_p2  |     |        | sub_ln11_113  | sub       | fabric                   | 0       |
+|     add_ln12_113_fu_36746_p2  |     |        | add_ln12_113  | add       | fabric                   | 0       |
+|     add_ln58_178_fu_44554_p2  |     |        | add_ln58_178  | add       | fabric                   | 0       |
+|     sum_104_fu_44564_p2       |     |        | sum_104       | add       | fabric                   | 0       |
+|     icmp_ln61_89_fu_44570_p2  |     |        | icmp_ln61_89  | setlt     | auto                     | 0       |
+|     prev_105_fu_44576_p3      |     |        | prev_105      | select    | auto_sel                 | 0       |
+|     xor_ln58_91_fu_19600_p2   |     |        | xor_ln58_91   | xor       | auto                     | 0       |
+|     sub_ln11_114_fu_19707_p2  |     |        | sub_ln11_114  | sub       | fabric                   | 0       |
+|     add_ln12_114_fu_36858_p2  |     |        | add_ln12_114  | add       | fabric                   | 0       |
+|     add_ln58_180_fu_44589_p2  |     |        | add_ln58_180  | add       | fabric                   | 0       |
+|     sum_105_fu_44599_p2       |     |        | sum_105       | add       | fabric                   | 0       |
+|     icmp_ln61_90_fu_44605_p2  |     |        | icmp_ln61_90  | setlt     | auto                     | 0       |
+|     prev_106_fu_44611_p3      |     |        | prev_106      | select    | auto_sel                 | 0       |
+|     xor_ln58_92_fu_19787_p2   |     |        | xor_ln58_92   | xor       | auto                     | 0       |
+|     sub_ln11_115_fu_19894_p2  |     |        | sub_ln11_115  | sub       | fabric                   | 0       |
+|     add_ln12_115_fu_36970_p2  |     |        | add_ln12_115  | add       | fabric                   | 0       |
+|     add_ln58_182_fu_44624_p2  |     |        | add_ln58_182  | add       | fabric                   | 0       |
+|     sum_106_fu_44634_p2       |     |        | sum_106       | add       | fabric                   | 0       |
+|     icmp_ln61_91_fu_44640_p2  |     |        | icmp_ln61_91  | setlt     | auto                     | 0       |
+|     prev_107_fu_44646_p3      |     |        | prev_107      | select    | auto_sel                 | 0       |
+|     xor_ln58_93_fu_19974_p2   |     |        | xor_ln58_93   | xor       | auto                     | 0       |
+|     sub_ln11_116_fu_20081_p2  |     |        | sub_ln11_116  | sub       | fabric                   | 0       |
+|     add_ln12_116_fu_37082_p2  |     |        | add_ln12_116  | add       | fabric                   | 0       |
+|     add_ln58_184_fu_44659_p2  |     |        | add_ln58_184  | add       | fabric                   | 0       |
+|     sum_107_fu_44669_p2       |     |        | sum_107       | add       | fabric                   | 0       |
+|     icmp_ln61_92_fu_44675_p2  |     |        | icmp_ln61_92  | setlt     | auto                     | 0       |
+|     prev_108_fu_44681_p3      |     |        | prev_108      | select    | auto_sel                 | 0       |
+|     xor_ln58_94_fu_20161_p2   |     |        | xor_ln58_94   | xor       | auto                     | 0       |
+|     sub_ln11_117_fu_20268_p2  |     |        | sub_ln11_117  | sub       | fabric                   | 0       |
+|     add_ln12_117_fu_37194_p2  |     |        | add_ln12_117  | add       | fabric                   | 0       |
+|     add_ln58_186_fu_44694_p2  |     |        | add_ln58_186  | add       | fabric                   | 0       |
+|     sum_108_fu_44704_p2       |     |        | sum_108       | add       | fabric                   | 0       |
+|     icmp_ln61_93_fu_44710_p2  |     |        | icmp_ln61_93  | setlt     | auto                     | 0       |
+|     prev_109_fu_44716_p3      |     |        | prev_109      | select    | auto_sel                 | 0       |
+|     xor_ln58_95_fu_20348_p2   |     |        | xor_ln58_95   | xor       | auto                     | 0       |
+|     sub_ln11_118_fu_20455_p2  |     |        | sub_ln11_118  | sub       | fabric                   | 0       |
+|     add_ln12_118_fu_37306_p2  |     |        | add_ln12_118  | add       | fabric                   | 0       |
+|     add_ln58_188_fu_44729_p2  |     |        | add_ln58_188  | add       | fabric                   | 0       |
+|     sum_109_fu_44739_p2       |     |        | sum_109       | add       | fabric                   | 0       |
+|     icmp_ln61_94_fu_44745_p2  |     |        | icmp_ln61_94  | setlt     | auto                     | 0       |
+|     prev_110_fu_44751_p3      |     |        | prev_110      | select    | auto_sel                 | 0       |
+|     xor_ln58_96_fu_20535_p2   |     |        | xor_ln58_96   | xor       | auto                     | 0       |
+|     sub_ln11_119_fu_20642_p2  |     |        | sub_ln11_119  | sub       | fabric                   | 0       |
+|     add_ln12_119_fu_37418_p2  |     |        | add_ln12_119  | add       | fabric                   | 0       |
+|     add_ln58_190_fu_44764_p2  |     |        | add_ln58_190  | add       | fabric                   | 0       |
+|     sum_110_fu_44774_p2       |     |        | sum_110       | add       | fabric                   | 0       |
+|     icmp_ln61_95_fu_44780_p2  |     |        | icmp_ln61_95  | setlt     | auto                     | 0       |
+|     prev_111_fu_44786_p3      |     |        | prev_111      | select    | auto_sel                 | 0       |
+|     xor_ln58_97_fu_20722_p2   |     |        | xor_ln58_97   | xor       | auto                     | 0       |
+|     sub_ln11_120_fu_20829_p2  |     |        | sub_ln11_120  | sub       | fabric                   | 0       |
+|     add_ln12_120_fu_37530_p2  |     |        | add_ln12_120  | add       | fabric                   | 0       |
+|     add_ln58_192_fu_44799_p2  |     |        | add_ln58_192  | add       | fabric                   | 0       |
+|     sum_111_fu_44809_p2       |     |        | sum_111       | add       | fabric                   | 0       |
+|     icmp_ln61_96_fu_44815_p2  |     |        | icmp_ln61_96  | setlt     | auto                     | 0       |
+|     prev_112_fu_44821_p3      |     |        | prev_112      | select    | auto_sel                 | 0       |
+|     xor_ln58_98_fu_20909_p2   |     |        | xor_ln58_98   | xor       | auto                     | 0       |
+|     sub_ln11_121_fu_21016_p2  |     |        | sub_ln11_121  | sub       | fabric                   | 0       |
+|     add_ln12_121_fu_37642_p2  |     |        | add_ln12_121  | add       | fabric                   | 0       |
+|     add_ln58_194_fu_44834_p2  |     |        | add_ln58_194  | add       | fabric                   | 0       |
+|     sum_112_fu_44844_p2       |     |        | sum_112       | add       | fabric                   | 0       |
+|     icmp_ln61_97_fu_44850_p2  |     |        | icmp_ln61_97  | setlt     | auto                     | 0       |
+|     prev_113_fu_44856_p3      |     |        | prev_113      | select    | auto_sel                 | 0       |
+|     xor_ln58_99_fu_21096_p2   |     |        | xor_ln58_99   | xor       | auto                     | 0       |
+|     sub_ln11_122_fu_21203_p2  |     |        | sub_ln11_122  | sub       | fabric                   | 0       |
+|     add_ln12_122_fu_37754_p2  |     |        | add_ln12_122  | add       | fabric                   | 0       |
+|     add_ln58_196_fu_44869_p2  |     |        | add_ln58_196  | add       | fabric                   | 0       |
+|     sum_113_fu_44879_p2       |     |        | sum_113       | add       | fabric                   | 0       |
+|     icmp_ln61_98_fu_44885_p2  |     |        | icmp_ln61_98  | setlt     | auto                     | 0       |
+|     prev_114_fu_44891_p3      |     |        | prev_114      | select    | auto_sel                 | 0       |
+|     xor_ln58_100_fu_21283_p2  |     |        | xor_ln58_100  | xor       | auto                     | 0       |
+|     sub_ln11_123_fu_21390_p2  |     |        | sub_ln11_123  | sub       | fabric                   | 0       |
+|     add_ln12_123_fu_37866_p2  |     |        | add_ln12_123  | add       | fabric                   | 0       |
+|     add_ln58_198_fu_44904_p2  |     |        | add_ln58_198  | add       | fabric                   | 0       |
+|     sum_114_fu_44914_p2       |     |        | sum_114       | add       | fabric                   | 0       |
+|     icmp_ln61_99_fu_44920_p2  |     |        | icmp_ln61_99  | setlt     | auto                     | 0       |
+|     prev_115_fu_44926_p3      |     |        | prev_115      | select    | auto_sel                 | 0       |
+|     xor_ln58_101_fu_21470_p2  |     |        | xor_ln58_101  | xor       | auto                     | 0       |
+|     sub_ln11_124_fu_21577_p2  |     |        | sub_ln11_124  | sub       | fabric                   | 0       |
+|     add_ln12_124_fu_37978_p2  |     |        | add_ln12_124  | add       | fabric                   | 0       |
+|     add_ln58_200_fu_44939_p2  |     |        | add_ln58_200  | add       | fabric                   | 0       |
+|     sum_115_fu_44949_p2       |     |        | sum_115       | add       | fabric                   | 0       |
+|     icmp_ln61_100_fu_44955_p2 |     |        | icmp_ln61_100 | setlt     | auto                     | 0       |
+|     prev_116_fu_44961_p3      |     |        | prev_116      | select    | auto_sel                 | 0       |
+|     xor_ln58_102_fu_21657_p2  |     |        | xor_ln58_102  | xor       | auto                     | 0       |
+|     sub_ln11_125_fu_21764_p2  |     |        | sub_ln11_125  | sub       | fabric                   | 0       |
+|     add_ln12_125_fu_38090_p2  |     |        | add_ln12_125  | add       | fabric                   | 0       |
+|     add_ln58_202_fu_44974_p2  |     |        | add_ln58_202  | add       | fabric                   | 0       |
+|     sum_116_fu_44984_p2       |     |        | sum_116       | add       | fabric                   | 0       |
+|     icmp_ln61_101_fu_44990_p2 |     |        | icmp_ln61_101 | setlt     | auto                     | 0       |
+|     prev_117_fu_44996_p3      |     |        | prev_117      | select    | auto_sel                 | 0       |
+|     xor_ln58_103_fu_21844_p2  |     |        | xor_ln58_103  | xor       | auto                     | 0       |
+|     sub_ln11_126_fu_21951_p2  |     |        | sub_ln11_126  | sub       | fabric                   | 0       |
+|     add_ln12_126_fu_38202_p2  |     |        | add_ln12_126  | add       | fabric                   | 0       |
+|     add_ln58_204_fu_45009_p2  |     |        | add_ln58_204  | add       | fabric                   | 0       |
+|     sum_117_fu_45019_p2       |     |        | sum_117       | add       | fabric                   | 0       |
+|     icmp_ln61_102_fu_45025_p2 |     |        | icmp_ln61_102 | setlt     | auto                     | 0       |
+|     prev_118_fu_45031_p3      |     |        | prev_118      | select    | auto_sel                 | 0       |
+|     xor_ln58_104_fu_22031_p2  |     |        | xor_ln58_104  | xor       | auto                     | 0       |
+|     sub_ln11_127_fu_22138_p2  |     |        | sub_ln11_127  | sub       | fabric                   | 0       |
+|     add_ln12_127_fu_38314_p2  |     |        | add_ln12_127  | add       | fabric                   | 0       |
+|     add_ln58_206_fu_45044_p2  |     |        | add_ln58_206  | add       | fabric                   | 0       |
+|     sum_118_fu_45054_p2       |     |        | sum_118       | add       | fabric                   | 0       |
+|     icmp_ln61_103_fu_45060_p2 |     |        | icmp_ln61_103 | setlt     | auto                     | 0       |
+|     prev_119_fu_45066_p3      |     |        | prev_119      | select    | auto_sel                 | 0       |
+|     xor_ln58_105_fu_22218_p2  |     |        | xor_ln58_105  | xor       | auto                     | 0       |
+|     sub_ln11_128_fu_22325_p2  |     |        | sub_ln11_128  | sub       | fabric                   | 0       |
+|     add_ln12_128_fu_38426_p2  |     |        | add_ln12_128  | add       | fabric                   | 0       |
+|     add_ln58_208_fu_45079_p2  |     |        | add_ln58_208  | add       | fabric                   | 0       |
+|     sum_119_fu_45089_p2       |     |        | sum_119       | add       | fabric                   | 0       |
+|     icmp_ln61_104_fu_45095_p2 |     |        | icmp_ln61_104 | setlt     | auto                     | 0       |
+|     prev_120_fu_45101_p3      |     |        | prev_120      | select    | auto_sel                 | 0       |
+|     xor_ln58_106_fu_22405_p2  |     |        | xor_ln58_106  | xor       | auto                     | 0       |
+|     sub_ln11_129_fu_22512_p2  |     |        | sub_ln11_129  | sub       | fabric                   | 0       |
+|     add_ln12_129_fu_38538_p2  |     |        | add_ln12_129  | add       | fabric                   | 0       |
+|     add_ln58_210_fu_45114_p2  |     |        | add_ln58_210  | add       | fabric                   | 0       |
+|     sum_120_fu_45124_p2       |     |        | sum_120       | add       | fabric                   | 0       |
+|     icmp_ln61_105_fu_45130_p2 |     |        | icmp_ln61_105 | setlt     | auto                     | 0       |
+|     prev_121_fu_45136_p3      |     |        | prev_121      | select    | auto_sel                 | 0       |
+|     xor_ln58_107_fu_22592_p2  |     |        | xor_ln58_107  | xor       | auto                     | 0       |
+|     sub_ln11_130_fu_22699_p2  |     |        | sub_ln11_130  | sub       | fabric                   | 0       |
+|     add_ln12_130_fu_38650_p2  |     |        | add_ln12_130  | add       | fabric                   | 0       |
+|     add_ln58_212_fu_45149_p2  |     |        | add_ln58_212  | add       | fabric                   | 0       |
+|     sum_121_fu_45159_p2       |     |        | sum_121       | add       | fabric                   | 0       |
+|     icmp_ln61_106_fu_45165_p2 |     |        | icmp_ln61_106 | setlt     | auto                     | 0       |
+|     prev_122_fu_45171_p3      |     |        | prev_122      | select    | auto_sel                 | 0       |
+|     xor_ln58_108_fu_22779_p2  |     |        | xor_ln58_108  | xor       | auto                     | 0       |
+|     sub_ln11_131_fu_22886_p2  |     |        | sub_ln11_131  | sub       | fabric                   | 0       |
+|     add_ln12_131_fu_38762_p2  |     |        | add_ln12_131  | add       | fabric                   | 0       |
+|     add_ln58_214_fu_45184_p2  |     |        | add_ln58_214  | add       | fabric                   | 0       |
+|     sum_122_fu_45194_p2       |     |        | sum_122       | add       | fabric                   | 0       |
+|     icmp_ln61_107_fu_45200_p2 |     |        | icmp_ln61_107 | setlt     | auto                     | 0       |
+|     prev_123_fu_45206_p3      |     |        | prev_123      | select    | auto_sel                 | 0       |
+|     xor_ln58_109_fu_22966_p2  |     |        | xor_ln58_109  | xor       | auto                     | 0       |
+|     sub_ln11_132_fu_23073_p2  |     |        | sub_ln11_132  | sub       | fabric                   | 0       |
+|     add_ln12_132_fu_38874_p2  |     |        | add_ln12_132  | add       | fabric                   | 0       |
+|     add_ln58_216_fu_45219_p2  |     |        | add_ln58_216  | add       | fabric                   | 0       |
+|     sum_123_fu_45229_p2       |     |        | sum_123       | add       | fabric                   | 0       |
+|     icmp_ln61_108_fu_45235_p2 |     |        | icmp_ln61_108 | setlt     | auto                     | 0       |
+|     prev_124_fu_45241_p3      |     |        | prev_124      | select    | auto_sel                 | 0       |
+|     xor_ln58_110_fu_23153_p2  |     |        | xor_ln58_110  | xor       | auto                     | 0       |
+|     sub_ln11_133_fu_23260_p2  |     |        | sub_ln11_133  | sub       | fabric                   | 0       |
+|     add_ln12_133_fu_38986_p2  |     |        | add_ln12_133  | add       | fabric                   | 0       |
+|     add_ln58_218_fu_45254_p2  |     |        | add_ln58_218  | add       | fabric                   | 0       |
+|     sum_124_fu_45264_p2       |     |        | sum_124       | add       | fabric                   | 0       |
+|     icmp_ln61_109_fu_45270_p2 |     |        | icmp_ln61_109 | setlt     | auto                     | 0       |
+|     prev_125_fu_45276_p3      |     |        | prev_125      | select    | auto_sel                 | 0       |
+|     xor_ln58_111_fu_23340_p2  |     |        | xor_ln58_111  | xor       | auto                     | 0       |
+|     sub_ln11_134_fu_23447_p2  |     |        | sub_ln11_134  | sub       | fabric                   | 0       |
+|     add_ln12_134_fu_39098_p2  |     |        | add_ln12_134  | add       | fabric                   | 0       |
+|     add_ln58_220_fu_45289_p2  |     |        | add_ln58_220  | add       | fabric                   | 0       |
+|     sum_125_fu_45299_p2       |     |        | sum_125       | add       | fabric                   | 0       |
+|     icmp_ln61_110_fu_45305_p2 |     |        | icmp_ln61_110 | setlt     | auto                     | 0       |
+|     prev_126_fu_45311_p3      |     |        | prev_126      | select    | auto_sel                 | 0       |
+|     xor_ln58_112_fu_23527_p2  |     |        | xor_ln58_112  | xor       | auto                     | 0       |
+|     sub_ln11_135_fu_23634_p2  |     |        | sub_ln11_135  | sub       | fabric                   | 0       |
+|     add_ln12_135_fu_39210_p2  |     |        | add_ln12_135  | add       | fabric                   | 0       |
+|     add_ln58_222_fu_45324_p2  |     |        | add_ln58_222  | add       | fabric                   | 0       |
+|     sum_126_fu_45334_p2       |     |        | sum_126       | add       | fabric                   | 0       |
+|     icmp_ln61_111_fu_45340_p2 |     |        | icmp_ln61_111 | setlt     | auto                     | 0       |
+|     prev_127_fu_45346_p3      |     |        | prev_127      | select    | auto_sel                 | 0       |
+|     xor_ln58_113_fu_23714_p2  |     |        | xor_ln58_113  | xor       | auto                     | 0       |
+|     sub_ln11_136_fu_23821_p2  |     |        | sub_ln11_136  | sub       | fabric                   | 0       |
+|     add_ln12_136_fu_39322_p2  |     |        | add_ln12_136  | add       | fabric                   | 0       |
+|     add_ln58_224_fu_45359_p2  |     |        | add_ln58_224  | add       | fabric                   | 0       |
+|     sum_127_fu_45369_p2       |     |        | sum_127       | add       | fabric                   | 0       |
+|     icmp_ln61_112_fu_45375_p2 |     |        | icmp_ln61_112 | setlt     | auto                     | 0       |
+|     prev_128_fu_45381_p3      |     |        | prev_128      | select    | auto_sel                 | 0       |
+|     xor_ln58_114_fu_23901_p2  |     |        | xor_ln58_114  | xor       | auto                     | 0       |
+|     sub_ln11_137_fu_24008_p2  |     |        | sub_ln11_137  | sub       | fabric                   | 0       |
+|     add_ln12_137_fu_39434_p2  |     |        | add_ln12_137  | add       | fabric                   | 0       |
+|     add_ln58_226_fu_45394_p2  |     |        | add_ln58_226  | add       | fabric                   | 0       |
+|     sum_128_fu_45404_p2       |     |        | sum_128       | add       | fabric                   | 0       |
+|     icmp_ln61_113_fu_45410_p2 |     |        | icmp_ln61_113 | setlt     | auto                     | 0       |
+|     prev_129_fu_45416_p3      |     |        | prev_129      | select    | auto_sel                 | 0       |
+|     xor_ln58_115_fu_24088_p2  |     |        | xor_ln58_115  | xor       | auto                     | 0       |
+|     sub_ln11_138_fu_24195_p2  |     |        | sub_ln11_138  | sub       | fabric                   | 0       |
+|     add_ln12_138_fu_39546_p2  |     |        | add_ln12_138  | add       | fabric                   | 0       |
+|     add_ln58_228_fu_45429_p2  |     |        | add_ln58_228  | add       | fabric                   | 0       |
+|     sum_129_fu_45439_p2       |     |        | sum_129       | add       | fabric                   | 0       |
+|     icmp_ln61_114_fu_45445_p2 |     |        | icmp_ln61_114 | setlt     | auto                     | 0       |
+|     prev_130_fu_45451_p3      |     |        | prev_130      | select    | auto_sel                 | 0       |
+|     xor_ln58_116_fu_24275_p2  |     |        | xor_ln58_116  | xor       | auto                     | 0       |
+|     sub_ln11_139_fu_24382_p2  |     |        | sub_ln11_139  | sub       | fabric                   | 0       |
+|     add_ln12_139_fu_39658_p2  |     |        | add_ln12_139  | add       | fabric                   | 0       |
+|     add_ln58_230_fu_45464_p2  |     |        | add_ln58_230  | add       | fabric                   | 0       |
+|     sum_130_fu_45474_p2       |     |        | sum_130       | add       | fabric                   | 0       |
+|     icmp_ln61_115_fu_45480_p2 |     |        | icmp_ln61_115 | setlt     | auto                     | 0       |
+|     prev_131_fu_45486_p3      |     |        | prev_131      | select    | auto_sel                 | 0       |
+|     xor_ln58_117_fu_24462_p2  |     |        | xor_ln58_117  | xor       | auto                     | 0       |
+|     sub_ln11_140_fu_24569_p2  |     |        | sub_ln11_140  | sub       | fabric                   | 0       |
+|     add_ln12_140_fu_39770_p2  |     |        | add_ln12_140  | add       | fabric                   | 0       |
+|     add_ln58_232_fu_45499_p2  |     |        | add_ln58_232  | add       | fabric                   | 0       |
+|     sum_131_fu_45509_p2       |     |        | sum_131       | add       | fabric                   | 0       |
+|     icmp_ln61_116_fu_45515_p2 |     |        | icmp_ln61_116 | setlt     | auto                     | 0       |
+|     prev_132_fu_45521_p3      |     |        | prev_132      | select    | auto_sel                 | 0       |
+|     xor_ln58_118_fu_24649_p2  |     |        | xor_ln58_118  | xor       | auto                     | 0       |
+|     sub_ln11_141_fu_24756_p2  |     |        | sub_ln11_141  | sub       | fabric                   | 0       |
+|     add_ln12_141_fu_39882_p2  |     |        | add_ln12_141  | add       | fabric                   | 0       |
+|     add_ln58_234_fu_45534_p2  |     |        | add_ln58_234  | add       | fabric                   | 0       |
+|     sum_132_fu_45544_p2       |     |        | sum_132       | add       | fabric                   | 0       |
+|     icmp_ln61_117_fu_45550_p2 |     |        | icmp_ln61_117 | setlt     | auto                     | 0       |
+|     prev_133_fu_45556_p3      |     |        | prev_133      | select    | auto_sel                 | 0       |
+|     xor_ln58_119_fu_24836_p2  |     |        | xor_ln58_119  | xor       | auto                     | 0       |
+|     sub_ln11_142_fu_24943_p2  |     |        | sub_ln11_142  | sub       | fabric                   | 0       |
+|     add_ln12_142_fu_39994_p2  |     |        | add_ln12_142  | add       | fabric                   | 0       |
+|     add_ln58_236_fu_45569_p2  |     |        | add_ln58_236  | add       | fabric                   | 0       |
+|     sum_133_fu_45579_p2       |     |        | sum_133       | add       | fabric                   | 0       |
+|     icmp_ln61_118_fu_45585_p2 |     |        | icmp_ln61_118 | setlt     | auto                     | 0       |
+|     prev_134_fu_45591_p3      |     |        | prev_134      | select    | auto_sel                 | 0       |
+|     xor_ln58_120_fu_25023_p2  |     |        | xor_ln58_120  | xor       | auto                     | 0       |
+|     sub_ln11_143_fu_25130_p2  |     |        | sub_ln11_143  | sub       | fabric                   | 0       |
+|     add_ln12_143_fu_40106_p2  |     |        | add_ln12_143  | add       | fabric                   | 0       |
+|     add_ln58_238_fu_45604_p2  |     |        | add_ln58_238  | add       | fabric                   | 0       |
+|     sum_134_fu_45614_p2       |     |        | sum_134       | add       | fabric                   | 0       |
+|     icmp_ln61_119_fu_45620_p2 |     |        | icmp_ln61_119 | setlt     | auto                     | 0       |
+|     prev_135_fu_45626_p3      |     |        | prev_135      | select    | auto_sel                 | 0       |
+|     xor_ln58_121_fu_25210_p2  |     |        | xor_ln58_121  | xor       | auto                     | 0       |
+|     sub_ln11_144_fu_25317_p2  |     |        | sub_ln11_144  | sub       | fabric                   | 0       |
+|     add_ln12_144_fu_40218_p2  |     |        | add_ln12_144  | add       | fabric                   | 0       |
+|     add_ln58_240_fu_45639_p2  |     |        | add_ln58_240  | add       | fabric                   | 0       |
+|     sum_135_fu_45649_p2       |     |        | sum_135       | add       | fabric                   | 0       |
+|     icmp_ln61_120_fu_45655_p2 |     |        | icmp_ln61_120 | setlt     | auto                     | 0       |
+|     prev_136_fu_45661_p3      |     |        | prev_136      | select    | auto_sel                 | 0       |
+|     xor_ln58_122_fu_25397_p2  |     |        | xor_ln58_122  | xor       | auto                     | 0       |
+|     sub_ln11_145_fu_25504_p2  |     |        | sub_ln11_145  | sub       | fabric                   | 0       |
+|     add_ln12_145_fu_40330_p2  |     |        | add_ln12_145  | add       | fabric                   | 0       |
+|     add_ln58_242_fu_45674_p2  |     |        | add_ln58_242  | add       | fabric                   | 0       |
+|     sum_136_fu_45684_p2       |     |        | sum_136       | add       | fabric                   | 0       |
+|     icmp_ln61_121_fu_45690_p2 |     |        | icmp_ln61_121 | setlt     | auto                     | 0       |
+|     prev_137_fu_45696_p3      |     |        | prev_137      | select    | auto_sel                 | 0       |
+|     xor_ln58_123_fu_25584_p2  |     |        | xor_ln58_123  | xor       | auto                     | 0       |
+|     sub_ln11_146_fu_25691_p2  |     |        | sub_ln11_146  | sub       | fabric                   | 0       |
+|     add_ln12_146_fu_40442_p2  |     |        | add_ln12_146  | add       | fabric                   | 0       |
+|     add_ln58_244_fu_45709_p2  |     |        | add_ln58_244  | add       | fabric                   | 0       |
+|     sum_137_fu_45719_p2       |     |        | sum_137       | add       | fabric                   | 0       |
+|     icmp_ln61_122_fu_45725_p2 |     |        | icmp_ln61_122 | setlt     | auto                     | 0       |
+|     prev_138_fu_45731_p3      |     |        | prev_138      | select    | auto_sel                 | 0       |
+|     xor_ln58_124_fu_25771_p2  |     |        | xor_ln58_124  | xor       | auto                     | 0       |
+|     sub_ln11_147_fu_25878_p2  |     |        | sub_ln11_147  | sub       | fabric                   | 0       |
+|     add_ln12_147_fu_40554_p2  |     |        | add_ln12_147  | add       | fabric                   | 0       |
+|     add_ln58_246_fu_45744_p2  |     |        | add_ln58_246  | add       | fabric                   | 0       |
+|     sum_138_fu_45754_p2       |     |        | sum_138       | add       | fabric                   | 0       |
+|     icmp_ln61_123_fu_45760_p2 |     |        | icmp_ln61_123 | setlt     | auto                     | 0       |
+|     prev_139_fu_45766_p3      |     |        | prev_139      | select    | auto_sel                 | 0       |
+|     xor_ln58_125_fu_25958_p2  |     |        | xor_ln58_125  | xor       | auto                     | 0       |
+|     sub_ln11_148_fu_26065_p2  |     |        | sub_ln11_148  | sub       | fabric                   | 0       |
+|     add_ln12_148_fu_40666_p2  |     |        | add_ln12_148  | add       | fabric                   | 0       |
+|     add_ln58_248_fu_45779_p2  |     |        | add_ln58_248  | add       | fabric                   | 0       |
+|     sum_139_fu_45789_p2       |     |        | sum_139       | add       | fabric                   | 0       |
+|     icmp_ln61_124_fu_45795_p2 |     |        | icmp_ln61_124 | setlt     | auto                     | 0       |
+|     prev_140_fu_45801_p3      |     |        | prev_140      | select    | auto_sel                 | 0       |
+|     xor_ln58_126_fu_26145_p2  |     |        | xor_ln58_126  | xor       | auto                     | 0       |
+|     sub_ln11_149_fu_26252_p2  |     |        | sub_ln11_149  | sub       | fabric                   | 0       |
+|     add_ln12_149_fu_40778_p2  |     |        | add_ln12_149  | add       | fabric                   | 0       |
+|     add_ln58_250_fu_45814_p2  |     |        | add_ln58_250  | add       | fabric                   | 0       |
+|     sum_140_fu_45824_p2       |     |        | sum_140       | add       | fabric                   | 0       |
+|     icmp_ln61_125_fu_45830_p2 |     |        | icmp_ln61_125 | setlt     | auto                     | 0       |
+|     prev_141_fu_45836_p3      |     |        | prev_141      | select    | auto_sel                 | 0       |
+|     xor_ln58_127_fu_26332_p2  |     |        | xor_ln58_127  | xor       | auto                     | 0       |
+|     sub_ln11_150_fu_26439_p2  |     |        | sub_ln11_150  | sub       | fabric                   | 0       |
+|     add_ln12_150_fu_40890_p2  |     |        | add_ln12_150  | add       | fabric                   | 0       |
+|     add_ln58_252_fu_45849_p2  |     |        | add_ln58_252  | add       | fabric                   | 0       |
+|     sum_141_fu_45859_p2       |     |        | sum_141       | add       | fabric                   | 0       |
+|     icmp_ln61_126_fu_45865_p2 |     |        | icmp_ln61_126 | setlt     | auto                     | 0       |
+|     prev_142_fu_45871_p3      |     |        | prev_142      | select    | auto_sel                 | 0       |
+|     xor_ln58_128_fu_26519_p2  |     |        | xor_ln58_128  | xor       | auto                     | 0       |
+|     sub_ln11_151_fu_26626_p2  |     |        | sub_ln11_151  | sub       | fabric                   | 0       |
+|     add_ln12_151_fu_41002_p2  |     |        | add_ln12_151  | add       | fabric                   | 0       |
+|     add_ln58_254_fu_45884_p2  |     |        | add_ln58_254  | add       | fabric                   | 0       |
+|     sum_142_fu_45894_p2       |     |        | sum_142       | add       | fabric                   | 0       |
+|     icmp_ln61_127_fu_45900_p2 |     |        | icmp_ln61_127 | setlt     | auto                     | 0       |
+|     icmp_ln64_fu_2748_p2      |     |        | icmp_ln64     | seteq     | auto                     | 0       |
+|     j_4_fu_2754_p2            |     |        | j_4           | add       | fabric                   | 0       |
+|  + layer2                     | 0   |        |               |           |                          |         |
+|    icmp_ln19_fu_139_p2        |     |        | icmp_ln19     | setgt     | auto                     | 0       |
+|    select_ln19_fu_149_p3      |     |        | select_ln19   | select    | auto_sel                 | 0       |
+|   + layer2_Pipeline_L2        | 0   |        |               |           |                          |         |
+|     icmp_ln88_fu_478_p2       |     |        | icmp_ln88     | setlt     | auto                     | 0       |
+|     add_ln88_fu_483_p2        |     |        | add_ln88      | add       | fabric                   | 0       |
+|     icmp_ln95_fu_493_p2       |     |        | icmp_ln95     | seteq     | auto                     | 0       |
+|     lshr_ln99_fu_558_p2       |     |        | lshr_ln99     | lshr      | auto_pipe                | 0       |
+|     cmp9_fu_568_p2            |     |        | cmp9          | seteq     | auto                     | 0       |
+|     prev_fu_5445_p3           |     |        | prev          | select    | auto_sel                 | 0       |
+|     xor_ln106_fu_592_p2       |     |        | xor_ln106     | xor       | auto                     | 0       |
+|     xor_ln106_1_fu_597_p2     |     |        | xor_ln106_1   | xor       | auto                     | 0       |
+|     sub_ln11_fu_705_p2        |     |        | sub_ln11      | sub       | fabric                   | 0       |
+|     add_ln12_fu_3677_p2       |     |        | add_ln12      | add       | fabric                   | 0       |
+|     add_ln106_fu_5458_p2      |     |        | add_ln106     | add       | fabric                   | 0       |
+|     sum_fu_5468_p2            |     |        | sum           | add       | fabric                   | 0       |
+|     icmp_ln109_fu_5474_p2     |     |        | icmp_ln109    | setlt     | auto                     | 0       |
+|     prev_1_fu_5480_p3         |     |        | prev_1        | select    | auto_sel                 | 0       |
+|     xor_ln106_2_fu_785_p2     |     |        | xor_ln106_2   | xor       | auto                     | 0       |
+|     sub_ln11_10_fu_893_p2     |     |        | sub_ln11_10   | sub       | fabric                   | 0       |
+|     add_ln12_10_fu_3789_p2    |     |        | add_ln12_10   | add       | fabric                   | 0       |
+|     add_ln106_2_fu_5493_p2    |     |        | add_ln106_2   | add       | fabric                   | 0       |
+|     sum_1_fu_5503_p2          |     |        | sum_1         | add       | fabric                   | 0       |
+|     icmp_ln109_1_fu_5509_p2   |     |        | icmp_ln109_1  | setlt     | auto                     | 0       |
+|     prev_2_fu_5515_p3         |     |        | prev_2        | select    | auto_sel                 | 0       |
+|     xor_ln106_3_fu_973_p2     |     |        | xor_ln106_3   | xor       | auto                     | 0       |
+|     sub_ln11_11_fu_1081_p2    |     |        | sub_ln11_11   | sub       | fabric                   | 0       |
+|     add_ln12_11_fu_3901_p2    |     |        | add_ln12_11   | add       | fabric                   | 0       |
+|     add_ln106_4_fu_5528_p2    |     |        | add_ln106_4   | add       | fabric                   | 0       |
+|     sum_2_fu_5538_p2          |     |        | sum_2         | add       | fabric                   | 0       |
+|     icmp_ln109_2_fu_5544_p2   |     |        | icmp_ln109_2  | setlt     | auto                     | 0       |
+|     prev_3_fu_5550_p3         |     |        | prev_3        | select    | auto_sel                 | 0       |
+|     xor_ln106_4_fu_1161_p2    |     |        | xor_ln106_4   | xor       | auto                     | 0       |
+|     sub_ln11_12_fu_1269_p2    |     |        | sub_ln11_12   | sub       | fabric                   | 0       |
+|     add_ln12_12_fu_4013_p2    |     |        | add_ln12_12   | add       | fabric                   | 0       |
+|     add_ln106_6_fu_5563_p2    |     |        | add_ln106_6   | add       | fabric                   | 0       |
+|     sum_3_fu_5573_p2          |     |        | sum_3         | add       | fabric                   | 0       |
+|     icmp_ln109_3_fu_5579_p2   |     |        | icmp_ln109_3  | setlt     | auto                     | 0       |
+|     prev_4_fu_5585_p3         |     |        | prev_4        | select    | auto_sel                 | 0       |
+|     xor_ln106_5_fu_1349_p2    |     |        | xor_ln106_5   | xor       | auto                     | 0       |
+|     sub_ln11_13_fu_1457_p2    |     |        | sub_ln11_13   | sub       | fabric                   | 0       |
+|     add_ln12_13_fu_4125_p2    |     |        | add_ln12_13   | add       | fabric                   | 0       |
+|     add_ln106_8_fu_5598_p2    |     |        | add_ln106_8   | add       | fabric                   | 0       |
+|     sum_4_fu_5608_p2          |     |        | sum_4         | add       | fabric                   | 0       |
+|     icmp_ln109_4_fu_5614_p2   |     |        | icmp_ln109_4  | setlt     | auto                     | 0       |
+|     prev_5_fu_5620_p3         |     |        | prev_5        | select    | auto_sel                 | 0       |
+|     xor_ln106_6_fu_1537_p2    |     |        | xor_ln106_6   | xor       | auto                     | 0       |
+|     sub_ln11_14_fu_1645_p2    |     |        | sub_ln11_14   | sub       | fabric                   | 0       |
+|     add_ln12_14_fu_4237_p2    |     |        | add_ln12_14   | add       | fabric                   | 0       |
+|     add_ln106_10_fu_5633_p2   |     |        | add_ln106_10  | add       | fabric                   | 0       |
+|     sum_5_fu_5643_p2          |     |        | sum_5         | add       | fabric                   | 0       |
+|     icmp_ln109_5_fu_5649_p2   |     |        | icmp_ln109_5  | setlt     | auto                     | 0       |
+|     prev_6_fu_5655_p3         |     |        | prev_6        | select    | auto_sel                 | 0       |
+|     xor_ln106_7_fu_1725_p2    |     |        | xor_ln106_7   | xor       | auto                     | 0       |
+|     sub_ln11_15_fu_1833_p2    |     |        | sub_ln11_15   | sub       | fabric                   | 0       |
+|     add_ln12_15_fu_4349_p2    |     |        | add_ln12_15   | add       | fabric                   | 0       |
+|     add_ln106_12_fu_5668_p2   |     |        | add_ln106_12  | add       | fabric                   | 0       |
+|     sum_6_fu_5678_p2          |     |        | sum_6         | add       | fabric                   | 0       |
+|     icmp_ln109_6_fu_5684_p2   |     |        | icmp_ln109_6  | setlt     | auto                     | 0       |
+|     prev_7_fu_5690_p3         |     |        | prev_7        | select    | auto_sel                 | 0       |
+|     xor_ln106_8_fu_1913_p2    |     |        | xor_ln106_8   | xor       | auto                     | 0       |
+|     sub_ln11_16_fu_2021_p2    |     |        | sub_ln11_16   | sub       | fabric                   | 0       |
+|     add_ln12_16_fu_4461_p2    |     |        | add_ln12_16   | add       | fabric                   | 0       |
+|     add_ln106_14_fu_5703_p2   |     |        | add_ln106_14  | add       | fabric                   | 0       |
+|     sum_7_fu_5713_p2          |     |        | sum_7         | add       | fabric                   | 0       |
+|     icmp_ln109_7_fu_5719_p2   |     |        | icmp_ln109_7  | setlt     | auto                     | 0       |
+|     prev_8_fu_5725_p3         |     |        | prev_8        | select    | auto_sel                 | 0       |
+|     xor_ln106_9_fu_2101_p2    |     |        | xor_ln106_9   | xor       | auto                     | 0       |
+|     sub_ln11_17_fu_2209_p2    |     |        | sub_ln11_17   | sub       | fabric                   | 0       |
+|     add_ln12_17_fu_4573_p2    |     |        | add_ln12_17   | add       | fabric                   | 0       |
+|     add_ln106_16_fu_5738_p2   |     |        | add_ln106_16  | add       | fabric                   | 0       |
+|     sum_8_fu_5748_p2          |     |        | sum_8         | add       | fabric                   | 0       |
+|     icmp_ln109_8_fu_5754_p2   |     |        | icmp_ln109_8  | setlt     | auto                     | 0       |
+|     prev_9_fu_5760_p3         |     |        | prev_9        | select    | auto_sel                 | 0       |
+|     xor_ln106_10_fu_2289_p2   |     |        | xor_ln106_10  | xor       | auto                     | 0       |
+|     sub_ln11_18_fu_2397_p2    |     |        | sub_ln11_18   | sub       | fabric                   | 0       |
+|     add_ln12_18_fu_4685_p2    |     |        | add_ln12_18   | add       | fabric                   | 0       |
+|     add_ln106_18_fu_5773_p2   |     |        | add_ln106_18  | add       | fabric                   | 0       |
+|     sum_9_fu_5783_p2          |     |        | sum_9         | add       | fabric                   | 0       |
+|     icmp_ln109_9_fu_5789_p2   |     |        | icmp_ln109_9  | setlt     | auto                     | 0       |
+|     prev_10_fu_5795_p3        |     |        | prev_10       | select    | auto_sel                 | 0       |
+|     xor_ln106_11_fu_2477_p2   |     |        | xor_ln106_11  | xor       | auto                     | 0       |
+|     sub_ln11_19_fu_2585_p2    |     |        | sub_ln11_19   | sub       | fabric                   | 0       |
+|     add_ln12_19_fu_4797_p2    |     |        | add_ln12_19   | add       | fabric                   | 0       |
+|     add_ln106_20_fu_5808_p2   |     |        | add_ln106_20  | add       | fabric                   | 0       |
+|     sum_10_fu_5818_p2         |     |        | sum_10        | add       | fabric                   | 0       |
+|     icmp_ln109_10_fu_5824_p2  |     |        | icmp_ln109_10 | setlt     | auto                     | 0       |
+|     prev_11_fu_5830_p3        |     |        | prev_11       | select    | auto_sel                 | 0       |
+|     xor_ln106_12_fu_2665_p2   |     |        | xor_ln106_12  | xor       | auto                     | 0       |
+|     sub_ln11_20_fu_2773_p2    |     |        | sub_ln11_20   | sub       | fabric                   | 0       |
+|     add_ln12_20_fu_4909_p2    |     |        | add_ln12_20   | add       | fabric                   | 0       |
+|     add_ln106_22_fu_5843_p2   |     |        | add_ln106_22  | add       | fabric                   | 0       |
+|     sum_11_fu_5853_p2         |     |        | sum_11        | add       | fabric                   | 0       |
+|     icmp_ln109_11_fu_5859_p2  |     |        | icmp_ln109_11 | setlt     | auto                     | 0       |
+|     prev_12_fu_5865_p3        |     |        | prev_12       | select    | auto_sel                 | 0       |
+|     xor_ln106_13_fu_2853_p2   |     |        | xor_ln106_13  | xor       | auto                     | 0       |
+|     sub_ln11_21_fu_2961_p2    |     |        | sub_ln11_21   | sub       | fabric                   | 0       |
+|     add_ln12_21_fu_5021_p2    |     |        | add_ln12_21   | add       | fabric                   | 0       |
+|     add_ln106_24_fu_5878_p2   |     |        | add_ln106_24  | add       | fabric                   | 0       |
+|     sum_12_fu_5888_p2         |     |        | sum_12        | add       | fabric                   | 0       |
+|     icmp_ln109_12_fu_5894_p2  |     |        | icmp_ln109_12 | setlt     | auto                     | 0       |
+|     prev_13_fu_5900_p3        |     |        | prev_13       | select    | auto_sel                 | 0       |
+|     xor_ln106_14_fu_3041_p2   |     |        | xor_ln106_14  | xor       | auto                     | 0       |
+|     sub_ln11_22_fu_3149_p2    |     |        | sub_ln11_22   | sub       | fabric                   | 0       |
+|     add_ln12_22_fu_5133_p2    |     |        | add_ln12_22   | add       | fabric                   | 0       |
+|     add_ln106_26_fu_5913_p2   |     |        | add_ln106_26  | add       | fabric                   | 0       |
+|     sum_13_fu_5923_p2         |     |        | sum_13        | add       | fabric                   | 0       |
+|     icmp_ln109_13_fu_5929_p2  |     |        | icmp_ln109_13 | setlt     | auto                     | 0       |
+|     prev_14_fu_5935_p3        |     |        | prev_14       | select    | auto_sel                 | 0       |
+|     xor_ln106_15_fu_3229_p2   |     |        | xor_ln106_15  | xor       | auto                     | 0       |
+|     sub_ln11_23_fu_3337_p2    |     |        | sub_ln11_23   | sub       | fabric                   | 0       |
+|     add_ln12_23_fu_5245_p2    |     |        | add_ln12_23   | add       | fabric                   | 0       |
+|     add_ln106_28_fu_5948_p2   |     |        | add_ln106_28  | add       | fabric                   | 0       |
+|     sum_14_fu_5958_p2         |     |        | sum_14        | add       | fabric                   | 0       |
+|     icmp_ln109_14_fu_5964_p2  |     |        | icmp_ln109_14 | setlt     | auto                     | 0       |
+|     prev_15_fu_5970_p3        |     |        | prev_15       | select    | auto_sel                 | 0       |
+|     xor_ln106_16_fu_3417_p2   |     |        | xor_ln106_16  | xor       | auto                     | 0       |
+|     sub_ln11_24_fu_3525_p2    |     |        | sub_ln11_24   | sub       | fabric                   | 0       |
+|     add_ln12_24_fu_5357_p2    |     |        | add_ln12_24   | add       | fabric                   | 0       |
+|     add_ln106_30_fu_5983_p2   |     |        | add_ln106_30  | add       | fabric                   | 0       |
+|     sum_15_fu_5993_p2         |     |        | sum_15        | add       | fabric                   | 0       |
+|     icmp_ln109_15_fu_5999_p2  |     |        | icmp_ln109_15 | setlt     | auto                     | 0       |
+|     icmp_ln112_fu_503_p2      |     |        | icmp_ln112    | seteq     | auto                     | 0       |
+|     icmp_ln116_fu_509_p2      |     |        | icmp_ln116    | seteq     | auto                     | 0       |
+|     add_ln116_fu_515_p2       |     |        | add_ln116     | add       | fabric                   | 0       |
+|     k_3_fu_521_p3             |     |        | k_3           | select    | auto_sel                 | 0       |
+|  + layer3                     | 0   |        |               |           |                          |         |
+|    icmp_ln19_fu_196_p2        |     |        | icmp_ln19     | setgt     | auto                     | 0       |
+|    n_fu_202_p3                |     |        | n             | select    | auto_sel                 | 0       |
+|    icmp_ln132_fu_222_p2       |     |        | icmp_ln132    | setlt     | auto                     | 0       |
+|    add_ln132_fu_227_p2        |     |        | add_ln132     | add       | fabric                   | 0       |
+|   + layer3_Pipeline_L3        | 0   |        |               |           |                          |         |
+|     icmp_ln139_fu_446_p2      |     |        | icmp_ln139    | seteq     | auto                     | 0       |
+|     add_ln139_fu_452_p2       |     |        | add_ln139     | add       | fabric                   | 0       |
+|     xor_ln144_fu_476_p2       |     |        | xor_ln144     | xor       | auto                     | 0       |
+|     xor_ln144_1_fu_486_p2     |     |        | xor_ln144_1   | xor       | auto                     | 0       |
+|     sub_ln11_fu_593_p2        |     |        | sub_ln11      | sub       | fabric                   | 0       |
+|     add_ln12_fu_2460_p2       |     |        | add_ln12      | add       | fabric                   | 0       |
+|     add_ln144_fu_3544_p2      |     |        | add_ln144     | add       | fabric                   | 0       |
+|     acc_fu_3554_p2            |     |        | acc           | add       | fabric                   | 0       |
+|     xor_ln144_2_fu_677_p2     |     |        | xor_ln144_2   | xor       | auto                     | 0       |
+|     xor_ln144_3_fu_683_p2     |     |        | xor_ln144_3   | xor       | auto                     | 0       |
+|     sub_ln11_1_fu_790_p2      |     |        | sub_ln11_1    | sub       | fabric                   | 0       |
+|     add_ln12_1_fu_2572_p2     |     |        | add_ln12_1    | add       | fabric                   | 0       |
+|     add_ln144_2_fu_3566_p2    |     |        | add_ln144_2   | add       | fabric                   | 0       |
+|     acc_1_fu_3576_p2          |     |        | acc_1         | add       | fabric                   | 0       |
+|     xor_ln144_4_fu_870_p2     |     |        | xor_ln144_4   | xor       | auto                     | 0       |
+|     xor_ln144_5_fu_875_p2     |     |        | xor_ln144_5   | xor       | auto                     | 0       |
+|     sub_ln11_2_fu_983_p2      |     |        | sub_ln11_2    | sub       | fabric                   | 0       |
+|     add_ln12_2_fu_2684_p2     |     |        | add_ln12_2    | add       | fabric                   | 0       |
+|     add_ln144_4_fu_3588_p2    |     |        | add_ln144_4   | add       | fabric                   | 0       |
+|     acc_2_fu_3598_p2          |     |        | acc_2         | add       | fabric                   | 0       |
+|     xor_ln144_6_fu_1063_p2    |     |        | xor_ln144_6   | xor       | auto                     | 0       |
+|     sub_ln11_3_fu_1171_p2     |     |        | sub_ln11_3    | sub       | fabric                   | 0       |
+|     add_ln12_3_fu_2796_p2     |     |        | add_ln12_3    | add       | fabric                   | 0       |
+|     add_ln144_6_fu_3610_p2    |     |        | add_ln144_6   | add       | fabric                   | 0       |
+|     acc_3_fu_3620_p2          |     |        | acc_3         | add       | fabric                   | 0       |
+|     xor_ln144_7_fu_1251_p2    |     |        | xor_ln144_7   | xor       | auto                     | 0       |
+|     sub_ln11_4_fu_1359_p2     |     |        | sub_ln11_4    | sub       | fabric                   | 0       |
+|     add_ln12_4_fu_2908_p2     |     |        | add_ln12_4    | add       | fabric                   | 0       |
+|     add_ln144_8_fu_3632_p2    |     |        | add_ln144_8   | add       | fabric                   | 0       |
+|     acc_4_fu_3642_p2          |     |        | acc_4         | add       | fabric                   | 0       |
+|     xor_ln144_8_fu_1439_p2    |     |        | xor_ln144_8   | xor       | auto                     | 0       |
+|     sub_ln11_5_fu_1547_p2     |     |        | sub_ln11_5    | sub       | fabric                   | 0       |
+|     add_ln12_5_fu_3020_p2     |     |        | add_ln12_5    | add       | fabric                   | 0       |
+|     add_ln144_10_fu_3654_p2   |     |        | add_ln144_10  | add       | fabric                   | 0       |
+|     acc_5_fu_3664_p2          |     |        | acc_5         | add       | fabric                   | 0       |
+|     xor_ln144_9_fu_1627_p2    |     |        | xor_ln144_9   | xor       | auto                     | 0       |
+|     xor_ln144_10_fu_1637_p2   |     |        | xor_ln144_10  | xor       | auto                     | 0       |
+|     sub_ln11_6_fu_1744_p2     |     |        | sub_ln11_6    | sub       | fabric                   | 0       |
+|     add_ln12_6_fu_3132_p2     |     |        | add_ln12_6    | add       | fabric                   | 0       |
+|     add_ln144_12_fu_3676_p2   |     |        | add_ln144_12  | add       | fabric                   | 0       |
+|     acc_6_fu_3686_p2          |     |        | acc_6         | add       | fabric                   | 0       |
+|     xor_ln144_11_fu_1824_p2   |     |        | xor_ln144_11  | xor       | auto                     | 0       |
+|     sub_ln11_7_fu_1932_p2     |     |        | sub_ln11_7    | sub       | fabric                   | 0       |
+|     add_ln12_7_fu_3244_p2     |     |        | add_ln12_7    | add       | fabric                   | 0       |
+|     add_ln144_14_fu_3698_p2   |     |        | add_ln144_14  | add       | fabric                   | 0       |
+|     acc_7_fu_3708_p2          |     |        | acc_7         | add       | fabric                   | 0       |
+|     xor_ln144_12_fu_2012_p2   |     |        | xor_ln144_12  | xor       | auto                     | 0       |
+|     sub_ln11_8_fu_2120_p2     |     |        | sub_ln11_8    | sub       | fabric                   | 0       |
+|     add_ln12_8_fu_3356_p2     |     |        | add_ln12_8    | add       | fabric                   | 0       |
+|     add_ln144_16_fu_3720_p2   |     |        | add_ln144_16  | add       | fabric                   | 0       |
+|     acc_8_fu_3730_p2          |     |        | acc_8         | add       | fabric                   | 0       |
+|     xor_ln144_13_fu_2200_p2   |     |        | xor_ln144_13  | xor       | auto                     | 0       |
+|     sub_ln11_9_fu_2308_p2     |     |        | sub_ln11_9    | sub       | fabric                   | 0       |
+|     add_ln12_9_fu_3468_p2     |     |        | add_ln12_9    | add       | fabric                   | 0       |
+|     add_ln144_18_fu_3742_p2   |     |        | add_ln144_18  | add       | fabric                   | 0       |
+|     acc_9_fu_3752_p2          |     |        | acc_9         | add       | fabric                   | 0       |
+|   + layer3_Pipeline_L3_out    | 0   |        |               |           |                          |         |
+|     icmp_ln148_fu_159_p2      |     |        | icmp_ln148    | seteq     | auto                     | 0       |
+|     add_ln148_fu_165_p2       |     |        | add_ln148     | add       | fabric                   | 0       |
+|     sparsemux_21_4_7_1_1_U191 |     |        | tmp           | sparsemux | compactencoding_dontcare | 0       |
+|     add_ln150_fu_235_p2       |     |        | add_ln150     | add       | fabric                   | 0       |
+|  + store_ys                   | 0   |        |               |           |                          |         |
+|    icmp_ln19_fu_99_p2         |     |        | icmp_ln19     | setgt     | auto                     | 0       |
+|    n_img_op_fu_114_p2         |     |        | n_img_op      | add       | fabric                   | 0       |
+|    mul_fu_120_p3              |     |        | mul           | select    | auto_sel                 | 0       |
+|    icmp_ln161_fu_128_p2       |     |        | icmp_ln161    | setgt     | auto                     | 0       |
+|    empty_37_fu_138_p3         |     |        | empty_37      | select    | auto_sel                 | 0       |
+|   + store_ys_Pipeline_STORE   | 0   |        |               |           |                          |         |
+|     icmp_ln161_fu_104_p2      |     |        | icmp_ln161    | setlt     | auto                     | 0       |
+|     add_ln161_fu_110_p2       |     |        | add_ln161     | add       | fabric                   | 0       |
++-------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++--------------------------+--------------+-------------+------+------+--------+--------------------+--------+---------+------------------+
+| Name                     | Usage        | Type        | BRAM | URAM | Pragma | Variable           | Impl   | Latency | Bitwidth, Depth, |
+|                          |              |             |      |      |        |                    |        |         | Banks            |
++--------------------------+--------------+-------------+------+------+--------+--------------------+--------+---------+------------------+
+| + bnn                    |              |             | 4    | 0    |        |                    |        |         |                  |
+|   control_s_axi_U        | interface    | s_axilite   |      |      |        |                    |        |         |                  |
+|   gmem0_m_axi_U          | interface    | m_axi       | 2    |      |        |                    |        |         |                  |
+|   gmem1_m_axi_U          | interface    | m_axi       | 2    |      |        |                    |        |         |                  |
+|   ys_c_U                 | fifo channel | scalar prop |      |      |        | ys_c               | srl    | 0       | 64, 6, 1         |
+|   s_in_U                 | fifo channel | stream      |      |      |        | s_in               | srl    | 0       | 16, 64, 1        |
+|   n_img_c3_U             | fifo channel | scalar prop |      |      |        | n_img_c3           | srl    | 0       | 32, 2, 1         |
+|   s_l1_U                 | fifo channel | stream      |      |      |        | s_l1               | srl    | 0       | 128, 2, 1        |
+|   n_img_c2_U             | fifo channel | scalar prop |      |      |        | n_img_c2           | srl    | 0       | 32, 2, 1         |
+|   s_l2_U                 | fifo channel | stream      |      |      |        | s_l2               | srl    | 0       | 16, 8, 1         |
+|   n_img_c1_U             | fifo channel | scalar prop |      |      |        | n_img_c1           | srl    | 0       | 32, 2, 1         |
+|   s_out_U                | fifo channel | stream      |      |      |        | s_out              | srl    | 0       | 32, 16, 1        |
+|   n_img_c_U              | fifo channel | scalar prop |      |      |        | n_img_c            | srl    | 0       | 32, 2, 1         |
+|  + layer1                |              |             | 0    | 0    |        |                    |        |         |                  |
+|   + layer1_Pipeline_L1   |              |             | 0    | 0    |        |                    |        |         |                  |
+|     p_ZL9golden_w1_0_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_0   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_1_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_1   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_2_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_2   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_3_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_3   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_4_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_4   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_5_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_5   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_6_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_6   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_7_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_7   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_8_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_8   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_9_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_9   | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_10_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_10  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_11_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_11  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_12_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_12  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_13_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_13  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_14_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_14  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_15_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_15  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_16_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_16  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_17_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_17  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_18_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_18  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_19_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_19  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_20_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_20  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_21_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_21  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_22_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_22  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_23_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_23  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_24_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_24  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_25_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_25  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_26_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_26  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_27_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_27  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_28_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_28  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_29_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_29  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_30_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_30  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_31_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_31  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_32_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_32  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_33_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_33  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_34_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_34  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_35_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_35  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_36_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_36  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_37_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_37  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_38_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_38  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_39_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_39  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_40_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_40  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_41_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_41  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_42_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_42  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_43_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_43  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_44_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_44  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_45_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_45  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_46_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_46  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_47_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_47  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_48_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_48  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_49_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_49  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_50_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_50  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_51_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_51  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_52_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_52  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_53_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_53  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_54_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_54  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_55_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_55  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_56_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_56  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_57_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_57  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_58_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_58  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_59_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_59  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_60_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_60  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_61_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_61  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_62_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_62  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_63_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_63  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_64_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_64  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_65_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_65  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_66_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_66  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_67_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_67  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_68_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_68  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_69_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_69  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_70_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_70  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_71_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_71  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_72_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_72  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_73_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_73  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_74_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_74  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_75_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_75  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_76_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_76  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_77_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_77  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_78_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_78  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_79_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_79  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_80_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_80  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_81_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_81  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_82_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_82  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_83_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_83  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_84_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_84  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_85_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_85  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_86_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_86  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_87_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_87  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_88_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_88  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_89_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_89  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_90_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_90  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_91_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_91  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_92_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_92  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_93_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_93  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_94_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_94  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_95_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_95  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_96_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_96  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_97_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_97  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_98_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_98  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_99_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_99  | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_100_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_100 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_101_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_101 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_102_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_102 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_103_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_103 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_104_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_104 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_105_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_105 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_106_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_106 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_107_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_107 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_108_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_108 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_109_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_109 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_110_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_110 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_111_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_111 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_112_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_112 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_113_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_113 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_114_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_114 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_115_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_115 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_116_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_116 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_117_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_117 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_118_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_118 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_119_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_119 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_120_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_120 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_121_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_121 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_122_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_122 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_123_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_123 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_124_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_124 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_125_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_125 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_126_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_126 | lutram | 1       | 16, 49, 1        |
+|     p_ZL9golden_w1_127_U | rom_1p       |             |      |      | pragma | p_ZL9golden_w1_127 | lutram | 1       | 16, 49, 1        |
+|  + layer2                |              |             | 0    | 0    |        |                    |        |         |                  |
+|   + layer2_Pipeline_L2   |              |             | 0    | 0    |        |                    |        |         |                  |
+|     p_ZL9golden_w2_0_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_0   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_1_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_1   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_2_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_2   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_3_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_3   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_4_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_4   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_5_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_5   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_6_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_6   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_7_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_7   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_8_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_8   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_9_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_9   | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_10_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_10  | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_11_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_11  | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_12_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_12  | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_13_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_13  | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_14_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_14  | lutram | 1       | 16, 32, 1        |
+|     p_ZL9golden_w2_15_U  | rom_1p       |             |      |      | pragma | p_ZL9golden_w2_15  | lutram | 1       | 16, 32, 1        |
+|  + layer3                |              |             | 0    | 0    |        |                    |        |         |                  |
+|   + layer3_Pipeline_L3   |              |             | 0    | 0    |        |                    |        |         |                  |
+|     p_ZL9golden_w3_0_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_0   | lutram | 1       | 14, 4, 1         |
+|     p_ZL9golden_w3_1_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_1   | lutram | 1       | 15, 4, 1         |
+|     p_ZL9golden_w3_2_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_2   | lutram | 1       | 16, 4, 1         |
+|     p_ZL9golden_w3_3_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_3   | lutram | 1       | 16, 4, 1         |
+|     p_ZL9golden_w3_4_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_4   | lutram | 1       | 16, 4, 1         |
+|     p_ZL9golden_w3_5_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_5   | lutram | 1       | 16, 4, 1         |
+|     p_ZL9golden_w3_6_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_6   | lutram | 1       | 15, 4, 1         |
+|     p_ZL9golden_w3_7_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_7   | lutram | 1       | 16, 4, 1         |
+|     p_ZL9golden_w3_8_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_8   | lutram | 1       | 16, 4, 1         |
+|     p_ZL9golden_w3_9_U   | rom_1p       |             |      |      | pragma | p_ZL9golden_w3_9   | lutram | 1       | 16, 4, 1         |
++--------------------------+--------------+-------------+------+------+--------+--------------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+---------------------------------------------------------------------------------------+----------------------------------+
+| Type            | Options                                                                               | Location                         |
++-----------------+---------------------------------------------------------------------------------------+----------------------------------+
+| inline          |                                                                                       | bnn.cpp:9 in popcount16          |
+| inline          | off                                                                                   | bnn.cpp:25 in load_in            |
+| pipeline        | II=1                                                                                  | bnn.cpp:29 in load_in            |
+| loop_tripcount  | min=49 max=490000                                                                     | bnn.cpp:30 in load_in            |
+| inline          | off                                                                                   | bnn.cpp:38 in layer1             |
+| array_partition | variable=golden_w1 complete dim=1                                                     | bnn.cpp:40 in layer1, golden_w1  |
+| bind_storage    | variable=golden_w1 type=rom_1p impl=lutram                                            | bnn.cpp:41 in layer1, golden_w1  |
+| array_partition | variable=acc complete                                                                 | bnn.cpp:44 in layer1, acc        |
+| pipeline        | II=1                                                                                  | bnn.cpp:50 in layer1             |
+| loop_tripcount  | min=49 max=490000                                                                     | bnn.cpp:51 in layer1             |
+| unroll          |                                                                                       | bnn.cpp:56 in layer1             |
+| inline          | off                                                                                   | bnn.cpp:76 in layer2             |
+| array_partition | variable=golden_w2 complete dim=2                                                     | bnn.cpp:78 in layer2, golden_w2  |
+| bind_storage    | variable=golden_w2 type=rom_1p impl=lutram                                            | bnn.cpp:79 in layer2, golden_w2  |
+| array_partition | variable=acc complete                                                                 | bnn.cpp:82 in layer2, acc        |
+| pipeline        | II=1                                                                                  | bnn.cpp:89 in layer2             |
+| loop_tripcount  | min=32 max=320000                                                                     | bnn.cpp:90 in layer2             |
+| unroll          |                                                                                       | bnn.cpp:104 in layer2            |
+| inline          | off                                                                                   | bnn.cpp:123 in layer3            |
+| array_partition | variable=golden_w3 complete dim=1                                                     | bnn.cpp:124 in layer3, golden_w3 |
+| bind_storage    | variable=golden_w3 type=rom_1p impl=lutram                                            | bnn.cpp:125 in layer3, golden_w3 |
+| array_partition | variable=acc complete                                                                 | bnn.cpp:128 in layer3, acc       |
+| loop_tripcount  | min=1 max=10000                                                                       | bnn.cpp:133 in layer3            |
+| unroll          |                                                                                       | bnn.cpp:135 in layer3            |
+| pipeline        | II=1                                                                                  | bnn.cpp:140 in layer3            |
+| unroll          |                                                                                       | bnn.cpp:143 in layer3            |
+| pipeline        | II=1                                                                                  | bnn.cpp:149 in layer3            |
+| inline          | off                                                                                   | bnn.cpp:158 in store_ys          |
+| pipeline        | II=1                                                                                  | bnn.cpp:162 in store_ys          |
+| loop_tripcount  | min=10 max=100000                                                                     | bnn.cpp:163 in store_ys          |
+| interface       | mode=m_axi port=IN bundle=gmem0 offset=slave depth=IN_DEPTH max_read_burst_length=64  | bnn.cpp:172 in bnn, IN           |
+| interface       | mode=m_axi port=ys bundle=gmem1 offset=slave depth=YS_DEPTH max_write_burst_length=16 | bnn.cpp:173 in bnn, ys           |
+| interface       | mode=s_axilite port=IN bundle=control                                                 | bnn.cpp:174 in bnn, IN           |
+| interface       | mode=s_axilite port=ys bundle=control                                                 | bnn.cpp:175 in bnn, ys           |
+| interface       | mode=s_axilite port=n_img bundle=control                                              | bnn.cpp:176 in bnn, n_img        |
+| interface       | mode=s_axilite port=return bundle=control                                             | bnn.cpp:177 in bnn, return       |
+| dataflow        |                                                                                       | bnn.cpp:179 in bnn               |
+| stream          | variable=s_in depth=64                                                                | bnn.cpp:185 in bnn, s_in         |
+| stream          | variable=s_l1 depth=2                                                                 | bnn.cpp:186 in bnn, s_l1         |
+| stream          | variable=s_l2 depth=8                                                                 | bnn.cpp:187 in bnn, s_l2         |
+| stream          | variable=s_out depth=16                                                               | bnn.cpp:188 in bnn, s_out        |
++-----------------+---------------------------------------------------------------------------------------+----------------------------------+
+
+

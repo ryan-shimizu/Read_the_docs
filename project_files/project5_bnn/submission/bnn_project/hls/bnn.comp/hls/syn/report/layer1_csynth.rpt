@@ -1,0 +1,170 @@
+
+
+================================================================
+== Vitis HLS Report for 'layer1'
+================================================================
+* Date:           Mon Dec  7 23:29:45 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        bnn.comp
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.268 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+--------+---------+
+    |  Latency (cycles) |  Latency (absolute) |   Interval   | Pipeline|
+    |   min   |   max   |    min   |    max   | min |   max  |   Type  |
+    +---------+---------+----------+----------+-----+--------+---------+
+    |       58|   490009|  0.580 us|  4.900 ms|   58|  490009|       no|
+    +---------+---------+----------+----------+-----+--------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------+--------------------+---------+---------+----------+----------+-----+--------+------------------------------------------------+
+        |                               |                    |  Latency (cycles) |  Latency (absolute) |   Interval   |                    Pipeline                    |
+        |            Instance           |       Module       |   min   |   max   |    min   |    max   | min |   max  |                      Type                      |
+        +-------------------------------+--------------------+---------+---------+----------+----------+-----+--------+------------------------------------------------+
+        |grp_layer1_Pipeline_L1_fu_322  |layer1_Pipeline_L1  |       55|   490006|  0.550 us|  4.900 ms|   50|  490001|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        +-------------------------------+--------------------+---------+---------+----------+----------+-----+--------+------------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    137|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|    7517|  22233|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     61|    -|
+|Register         |        -|    -|      71|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|    7588|  22431|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|       7|     42|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------+--------------------+---------+----+------+-------+-----+
+    |            Instance           |       Module       | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +-------------------------------+--------------------+---------+----+------+-------+-----+
+    |grp_layer1_Pipeline_L1_fu_322  |layer1_Pipeline_L1  |        0|   0|  7517|  22233|    0|
+    +-------------------------------+--------------------+---------+----+------+-------+-----+
+    |Total                          |                    |        0|   0|  7517|  22233|    0|
+    +-------------------------------+--------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------+----------+----+---+----+------------+------------+
+    |    Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------+----------+----+---+----+------------+------------+
+    |n_img_op_fu_608_p2   |         +|   0|  0|  32|          32|          32|
+    |p_sub_fu_602_p2      |         -|   0|  0|  32|          32|          32|
+    |icmp_ln19_fu_587_p2  |      icmp|   0|  0|  39|          32|          14|
+    |ap_block_state1      |        or|   0|  0|   2|           1|           1|
+    |mul_fu_613_p3        |    select|   0|  0|  32|           1|          19|
+    +---------------------+----------+----+---+----+------------+------------+
+    |Total                |          |   0|  0| 137|          98|          98|
+    +---------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +----------------+----+-----------+-----+-----------+
+    |      Name      | LUT| Input Size| Bits| Total Bits|
+    +----------------+----+-----------+-----+-----------+
+    |ap_NS_fsm       |  25|          5|    1|          5|
+    |ap_done         |   9|          2|    1|          2|
+    |n_img_blk_n     |   9|          2|    1|          2|
+    |n_img_c2_blk_n  |   9|          2|    1|          2|
+    |real_start      |   9|          2|    1|          2|
+    +----------------+----+-----------+-----+-----------+
+    |Total           |  61|         13|    5|         13|
+    +----------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------+----+----+-----+-----------+
+    |                    Name                    | FF | LUT| Bits| Const Bits|
+    +--------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                   |   4|   0|    4|          0|
+    |ap_done_reg                                 |   1|   0|    1|          0|
+    |grp_layer1_Pipeline_L1_fu_322_ap_start_reg  |   1|   0|    1|          0|
+    |mul_reg_643                                 |  32|   0|   32|          0|
+    |n_img_5_reg_635                             |  32|   0|   32|          0|
+    |start_once_reg                              |   1|   0|    1|          0|
+    +--------------------------------------------+----+----+-----+-----------+
+    |Total                                       |  71|   0|   71|          0|
+    +--------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------------+-----+-----+------------+--------------+--------------+
+|        RTL Ports        | Dir | Bits|  Protocol  | Source Object|    C Type    |
++-------------------------+-----+-----+------------+--------------+--------------+
+|ap_clk                   |   in|    1|  ap_ctrl_hs|        layer1|  return value|
+|ap_rst                   |   in|    1|  ap_ctrl_hs|        layer1|  return value|
+|ap_start                 |   in|    1|  ap_ctrl_hs|        layer1|  return value|
+|start_full_n             |   in|    1|  ap_ctrl_hs|        layer1|  return value|
+|ap_done                  |  out|    1|  ap_ctrl_hs|        layer1|  return value|
+|ap_continue              |   in|    1|  ap_ctrl_hs|        layer1|  return value|
+|ap_idle                  |  out|    1|  ap_ctrl_hs|        layer1|  return value|
+|ap_ready                 |  out|    1|  ap_ctrl_hs|        layer1|  return value|
+|start_out                |  out|    1|  ap_ctrl_hs|        layer1|  return value|
+|start_write              |  out|    1|  ap_ctrl_hs|        layer1|  return value|
+|s_in_dout                |   in|   16|     ap_fifo|          s_in|       pointer|
+|s_in_empty_n             |   in|    1|     ap_fifo|          s_in|       pointer|
+|s_in_read                |  out|    1|     ap_fifo|          s_in|       pointer|
+|s_in_num_data_valid      |   in|    7|     ap_fifo|          s_in|       pointer|
+|s_in_fifo_cap            |   in|    7|     ap_fifo|          s_in|       pointer|
+|s_l1_din                 |  out|  128|     ap_fifo|          s_l1|       pointer|
+|s_l1_full_n              |   in|    1|     ap_fifo|          s_l1|       pointer|
+|s_l1_write               |  out|    1|     ap_fifo|          s_l1|       pointer|
+|s_l1_num_data_valid      |   in|   32|     ap_fifo|          s_l1|       pointer|
+|s_l1_fifo_cap            |   in|   32|     ap_fifo|          s_l1|       pointer|
+|n_img_dout               |   in|   32|     ap_fifo|         n_img|       pointer|
+|n_img_empty_n            |   in|    1|     ap_fifo|         n_img|       pointer|
+|n_img_read               |  out|    1|     ap_fifo|         n_img|       pointer|
+|n_img_num_data_valid     |   in|    3|     ap_fifo|         n_img|       pointer|
+|n_img_fifo_cap           |   in|    3|     ap_fifo|         n_img|       pointer|
+|n_img_c2_din             |  out|   32|     ap_fifo|      n_img_c2|       pointer|
+|n_img_c2_full_n          |   in|    1|     ap_fifo|      n_img_c2|       pointer|
+|n_img_c2_write           |  out|    1|     ap_fifo|      n_img_c2|       pointer|
+|n_img_c2_num_data_valid  |   in|    3|     ap_fifo|      n_img_c2|       pointer|
+|n_img_c2_fifo_cap        |   in|    3|     ap_fifo|      n_img_c2|       pointer|
++-------------------------+-----+-----+------------+--------------+--------------+
+

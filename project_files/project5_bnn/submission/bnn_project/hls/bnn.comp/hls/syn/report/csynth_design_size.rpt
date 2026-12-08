@@ -1,0 +1,62 @@
+================================================================
+== Design Size Report
+================================================================
+
+* Total Instructions per Compilation Phase
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                        | Instructions | Description                                                                            |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                             |    717       | After all functions are compiled and linked into a single design                       |
+|               |                             |              |                                                                                        |
+| Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                  |  5,224       | user unroll pragmas are applied                                                        |
+|               | (2) simplification          |  4,590       | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  |  4,441       | user inline pragmas are applied                                                        |
+|               | (4) simplification          |  4,441       | simplification of applied user inline pragmas                                          |
+|               |                             |              |                                                                                        |
+| Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition         | 21,031       | user array partition pragmas are applied                                               |
+|               | (2) simplification          |  4,415       | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  |  4,415       | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           |  4,415       | apply array reshape pragmas                                                            |
+|               | (5) access patterns         |  4,434       | array access pattern optmizations                                                      |
+|               |                             |              |                                                                                        |
+| Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
+|               | (1) loop simplification     |  4,434       | loop and instruction simplification                                                    |
+|               | (2) parallelization         |  4,424       | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         |  4,421       | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          |  4,421       | simplification of design after performance transformations                             |
+|               |                             |              |                                                                                        |
+| HW Transforms |                             |              | After hardware transfomations                                                          |
+|               | (1) lowering                |  4,431       | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           |  4,471       | high level synthesis optimizations                                                     |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+
+* Instructions per Function for each Compilation Phase
++----------------+-------------+--------------+---------------+--------------+-------------+---------------+
+| Function       | Location    | Compile/Link | Unroll/Inline | Array/Struct | Performance | HW Transforms |
++----------------+-------------+--------------+---------------+--------------+-------------+---------------+
+| + bnn          | bnn.cpp:170 | 717          | 4,441         | 4,434        | 4,421       | 4,471         |
+|  + load_in     | bnn.cpp:23  |  47          |   16          |   18         |   18        |   25          |
+|     clamp_n    | bnn.cpp:17  |   6          |               |              |             |               |
+|  + layer1      | bnn.cpp:35  | 167          | 3,613         | 3,609        | 3,608       | 3,615         |
+|     clamp_n    | bnn.cpp:17  |   6          |               |              |             |               |
+|     popcount16 | bnn.cpp:7   |  15          |               |              |             |               |
+|  + layer2      | bnn.cpp:73  | 294          |  489          |  485         |  484        |  491          |
+|     clamp_n    | bnn.cpp:17  |   6          |               |              |             |               |
+|     popcount16 | bnn.cpp:7   |  15          |               |              |             |               |
+|  + layer3      | bnn.cpp:120 | 131          |  283          |  278         |  267        |  281          |
+|     clamp_n    | bnn.cpp:17  |   6          |               |              |             |               |
+|     popcount16 | bnn.cpp:7   |  15          |               |              |             |               |
+|  + store_ys    | bnn.cpp:156 |  34          |   16          |   18         |   18        |   26          |
+|     clamp_n    | bnn.cpp:17  |   6          |               |              |             |               |
++----------------+-------------+--------------+---------------+--------------+-------------+---------------+
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+
